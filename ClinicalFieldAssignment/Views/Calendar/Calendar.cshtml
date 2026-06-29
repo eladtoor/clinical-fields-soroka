@@ -1,0 +1,131 @@
+@model ClinicalFieldAssignment.Models.Calendar.CalendarVM
+@{
+    ViewData["Title"] = "לוח שנה";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+@* ===== Hidden Unobtrusive AJAX Forms ===== *@
+
+@* Form: Year changed → refresh Month dropdown *@
+<form id="frmGetMonths" asp-controller="Calendar" asp-action="GetMonths" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#monthsContainer"
+      data-ajax-success="CalendarGetMonthsSuccess"
+      data-ajax-failure="CalendarGetMonthsFailure"
+      style="display:none;">
+    <input type="hidden" name="Year" id="frmGetMonths_Year" />
+</form>
+
+@* Form: FromMonth changed → refresh week cards *@
+<form id="frmGetWeeks" asp-controller="Calendar" asp-action="GetWeeks" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#weekCardsContainer"
+      data-ajax-success="CalendarGetWeeksSuccess"
+      data-ajax-failure="CalendarGetWeeksFailure"
+      style="display:none;">
+    <input type="hidden" name="Year" id="frmGetWeeks_Year" />
+    <input type="hidden" name="FromMonth" id="frmGetWeeks_FromMonth" />
+</form>
+
+@* Form: Create next year *@
+<form id="frmCreateYear" asp-controller="Calendar" asp-action="CreateYear" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-success="CalendarCreateYearSuccess"
+      data-ajax-failure="CalendarCreateYearFailure"
+      style="display:none;">
+    <input type="hidden" name="Year" id="frmCreateYear_Year" />
+</form>
+
+@* Form: Toggle lock on a week *@
+<form id="frmToggleLock" asp-controller="Calendar" asp-action="ToggleLock" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#weekCardsContainer"
+      data-ajax-success="CalendarToggleLockSuccess"
+      data-ajax-failure="CalendarToggleLockFailure"
+      style="display:none;">
+    <input type="hidden" name="ScheduleID" id="frmToggleLock_ScheduleID" />
+    <input type="hidden" name="Year" id="frmToggleLock_Year" />
+    <input type="hidden" name="FromMonth" id="frmToggleLock_FromMonth" />
+</form>
+
+@* ===== Page Content ===== *@
+
+<div class="page-body-bordered cal-page w-100 mt-4 p-4" dir="rtl">
+
+    @* Page Header *@
+    <div class="cal-page-header">
+        <div class="cal-page-icon">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="cal-page-header-text">
+            <h4>לוח שנה</h4>
+            <div class="cal-page-header-sub">ניהול נעילת ופתיחת שבועות במערכת השיבוץ</div>
+        </div>
+    </div>
+
+    @* Filters Toolbar *@
+    <div class="cal-filters">
+        <div class="row align-items-end">
+            <div class="col-auto">
+                <label class="form-label">שנה</label>
+                <select id="ddlYear" class="form-select" dir="rtl">
+                    @foreach (var y in Model.Years)
+                    {
+                        if (y.Year == Model.SelectedYear)
+                        {
+                            <option value="@y.Year" selected>@y.Year</option>
+                        }
+                        else
+                        {
+                            <option value="@y.Year">@y.Year</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-auto">
+                <label class="form-label">הצגה מחודש</label>
+                <div id="monthsContainer">
+                    @await Html.PartialAsync("CalendarMonths", Model)
+                </div>
+            </div>
+            <div class="col-auto d-flex align-items-end">
+                @if (Model.CanCreateYear)
+                {
+                    <button id="btnCreateYear" class="btn cal-btn-create-year" data-year="@Model.CreateYearTarget">
+                        <i class="fas fa-plus-circle"></i> יצירת שנה @Model.CreateYearTarget
+                    </button>
+                }
+                else
+                {
+                    <span title="השנה הבאה כבר נוצרה">
+                        <button class="btn cal-btn-create-year disabled" disabled>
+                            <i class="fas fa-plus-circle"></i> יצירת שנה @Model.CreateYearTarget
+                        </button>
+                    </span>
+                }
+            </div>
+        </div>
+    </div>
+
+    @* Color Legend *@
+    <div class="cal-legend">
+        <span class="cal-legend-title">
+            <i class="fas fa-palette"></i> מקרא
+        </span>
+        <span class="cal-legend-item">
+            <span class="cal-legend-dot" style="background:#22C55E;"></span> פתוח
+        </span>
+        <span class="cal-legend-item">
+            <span class="cal-legend-dot" style="background:#EF4444;"></span> נעול
+        </span>
+        <span class="cal-legend-item">
+            <span class="cal-legend-dot" style="background:#F59E0B;"></span> שובצו סטודנטים
+        </span>
+    </div>
+
+    @* Week Cards Display *@
+    <div id="weekCardsContainer">
+        @await Html.PartialAsync("CalendarCards", Model)
+    </div>
+</div>

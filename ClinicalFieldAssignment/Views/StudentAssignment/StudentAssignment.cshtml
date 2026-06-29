@@ -1,0 +1,282 @@
+@model ClinicalFieldAssignment.Models.StudentAssignment.StudentAssignmentVM
+@{
+    ViewData["Title"] = "שיבוץ סטודנטים";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+@* ===== Hidden Unobtrusive AJAX Forms ===== *@
+
+@* Form: Load grid *@
+<form id="frmGetGrid" asp-controller="StudentAssignment" asp-action="GetGrid" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#gridContainer"
+      data-ajax-success="StudentAssignmentGetGridSuccess"
+      data-ajax-failure="StudentAssignmentGetGridFailure"
+      style="display:none;">
+    <input type="hidden" name="DivisionID" id="frmGetGrid_DivisionID" />
+    <input type="hidden" name="Year" id="frmGetGrid_Year" />
+    <input type="hidden" name="Month" id="frmGetGrid_Month" />
+</form>
+
+@* Form: Cell click → load cell detail *@
+<form id="frmGetCellDetail" asp-controller="StudentAssignment" asp-action="GetCellDetail" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#cellDetailContainer"
+      data-ajax-success="StudentAssignmentGetCellDetailSuccess"
+      data-ajax-failure="StudentAssignmentGetCellDetailFailure"
+      style="display:none;">
+    <input type="hidden" name="WeekID" id="frmGetCellDetail_WeekID" />
+    <input type="hidden" name="ScheduleID" id="frmGetCellDetail_ScheduleID" />
+    <input type="hidden" name="UnitName" id="frmGetCellDetail_UnitName" />
+    <input type="hidden" name="WeekNo" id="frmGetCellDetail_WeekNo" />
+    <input type="hidden" name="MaxStudents" id="frmGetCellDetail_MaxStudents" />
+    <input type="hidden" name="IsWeekLocked" id="frmGetCellDetail_IsWeekLocked" />
+    <input type="hidden" name="DivisionID" id="frmGetCellDetail_DivisionID" />
+</form>
+
+@* Form: Allocate students to cell *@
+<form id="frmAllocate" asp-controller="StudentAssignment" asp-action="Allocate" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-success="StudentAssignmentAllocateSuccess"
+      data-ajax-failure="StudentAssignmentAllocateFailure"
+      style="display:none;">
+    <input type="hidden" name="WeekID" id="frmAllocate_WeekID" />
+    <input type="hidden" name="ScheduleID" id="frmAllocate_ScheduleID" />
+    <input type="hidden" name="DivisionID" id="frmAllocate_DivisionID" />
+    <input type="hidden" name="Year" id="frmAllocate_Year" />
+    <input type="hidden" name="Month" id="frmAllocate_Month" />
+</form>
+
+@* Form: Deallocate student from cell *@
+<form id="frmDeallocate" asp-controller="StudentAssignment" asp-action="Deallocate" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-success="StudentAssignmentDeallocateSuccess"
+      data-ajax-failure="StudentAssignmentDeallocateFailure"
+      style="display:none;">
+    <input type="hidden" name="WeekID" id="frmDeallocate_WeekID" />
+    <input type="hidden" name="StudentID" id="frmDeallocate_StudentID" />
+    <input type="hidden" name="DivisionID" id="frmDeallocate_DivisionID" />
+    <input type="hidden" name="Year" id="frmDeallocate_Year" />
+    <input type="hidden" name="Month" id="frmDeallocate_Month" />
+</form>
+
+@* Form: Toggle week lock *@
+<form id="frmToggleLock" asp-controller="StudentAssignment" asp-action="ToggleLock" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-success="StudentAssignmentToggleLockSuccess"
+      data-ajax-failure="StudentAssignmentToggleLockFailure"
+      style="display:none;">
+    <input type="hidden" name="WeekID" id="frmToggleLock_WeekID" />
+    <input type="hidden" name="DivisionID" id="frmToggleLock_DivisionID" />
+    <input type="hidden" name="Year" id="frmToggleLock_Year" />
+    <input type="hidden" name="Month" id="frmToggleLock_Month" />
+</form>
+
+@* Form: Deallocate all students from cell *@
+<form id="frmDeallocateAll" asp-controller="StudentAssignment" asp-action="DeallocateAll" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-success="StudentAssignmentDeallocateAllSuccess"
+      data-ajax-failure="StudentAssignmentDeallocateAllFailure"
+      style="display:none;">
+    <input type="hidden" name="WeekID" id="frmDeallocateAll_WeekID" />
+    <input type="hidden" name="DivisionID" id="frmDeallocateAll_DivisionID" />
+    <input type="hidden" name="Year" id="frmDeallocateAll_Year" />
+    <input type="hidden" name="Month" id="frmDeallocateAll_Month" />
+</form>
+
+@* Form: Deallocate multiple students from cell *@
+<form id="frmDeallocateMultiple" asp-controller="StudentAssignment" asp-action="DeallocateMultiple" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-success="StudentAssignmentDeallocateMultipleSuccess"
+      data-ajax-failure="StudentAssignmentDeallocateMultipleFailure"
+      style="display:none;">
+    <input type="hidden" name="WeekID" id="frmDeallocateMultiple_WeekID" />
+    <input type="hidden" name="DivisionID" id="frmDeallocateMultiple_DivisionID" />
+    <input type="hidden" name="Year" id="frmDeallocateMultiple_Year" />
+    <input type="hidden" name="Month" id="frmDeallocateMultiple_Month" />
+</form>
+
+@* Form: Transfer students between units *@
+<form id="frmTransfer" asp-controller="StudentAssignment" asp-action="Transfer" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-success="StudentAssignmentTransferSuccess"
+      data-ajax-failure="StudentAssignmentTransferFailure"
+      style="display:none;">
+    <input type="hidden" name="SourceWeekID" id="frmTransfer_SourceWeekID" />
+    <input type="hidden" name="TargetWeekID" id="frmTransfer_TargetWeekID" />
+    <input type="hidden" name="DivisionID" id="frmTransfer_DivisionID" />
+    <input type="hidden" name="Year" id="frmTransfer_Year" />
+    <input type="hidden" name="Month" id="frmTransfer_Month" />
+</form>
+
+@* Form: Update max students *@
+<form id="frmUpdateMax" asp-controller="StudentAssignment" asp-action="UpdateMax" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-success="StudentAssignmentUpdateMaxSuccess"
+      data-ajax-failure="StudentAssignmentUpdateMaxFailure"
+      style="display:none;">
+    <input type="hidden" name="WeekID" id="frmUpdateMax_WeekID" />
+    <input type="hidden" name="StudentCount" id="frmUpdateMax_StudentCount" />
+    <input type="hidden" name="DivisionID" id="frmUpdateMax_DivisionID" />
+    <input type="hidden" name="Year" id="frmUpdateMax_Year" />
+    <input type="hidden" name="Month" id="frmUpdateMax_Month" />
+</form>
+
+@* ===== Page Content ===== *@
+
+<div class="page-body-bordered sa-page w-100 mt-4 p-4" dir="rtl">
+
+    @* Page Header *@
+    <div class="sa-page-header">
+        <div class="sa-page-icon">
+            <i class="fas fa-calendar-check"></i>
+        </div>
+        <div class="sa-page-header-text">
+            <h4>שיבוץ סטודנטים</h4>
+            <div class="sa-page-header-sub">ניהול שיבוץ סטודנטים למחלקות בית החולים לפי שבועות</div>
+        </div>
+    </div>
+
+    @* Filters Row *@
+    <div class="sa-filters">
+        <div class="row align-items-end">
+            <div class="col-auto">
+                <label class="form-label">חטיבה</label>
+                <select id="ddlDivision" class="form-select" dir="rtl">
+                    @foreach (var d in Model.Divisions)
+                    {
+                        if (d.DivisionID == Model.SelectedDivisionID)
+                        {
+                            <option value="@d.DivisionID" selected>@d.DivisionDesc</option>
+                        }
+                        else
+                        {
+                            <option value="@d.DivisionID">@d.DivisionDesc</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-auto">
+                <label class="form-label">שנה</label>
+                <select id="ddlYear" class="form-select" dir="rtl">
+                    @foreach (var y in Model.Years)
+                    {
+                        if (y.Year == Model.SelectedYear)
+                        {
+                            <option value="@y.Year" selected>@y.Year</option>
+                        }
+                        else
+                        {
+                            <option value="@y.Year">@y.Year</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-auto">
+                <label class="form-label">חודש</label>
+                @{
+                    var months = new[] {
+                        (0, "הכל"), (1, "ינואר"), (2, "פברואר"), (3, "מרץ"),
+                        (4, "אפריל"), (5, "מאי"), (6, "יוני"), (7, "יולי"),
+                        (8, "אוגוסט"), (9, "ספטמבר"), (10, "אוקטובר"), (11, "נובמבר"), (12, "דצמבר")
+                    };
+                    var selectedMonth = Model.SelectedMonth ?? 0;
+                }
+                <select id="ddlMonth" class="form-select" dir="rtl">
+                    @foreach (var (val, name) in months)
+                    {
+                        if (val == selectedMonth)
+                        {
+                            <option value="@val" selected>@name</option>
+                        }
+                        else
+                        {
+                            <option value="@val">@name</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-auto">
+                <button id="btnDisplay" class="btn btn-primary">
+                    <i class="fas fa-table me-1"></i> הצג
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @* Color Legend *@
+    <div class="sa-legend">
+        <span class="sa-legend-title">
+            <i class="fas fa-palette"></i> מקרא
+        </span>
+        <span class="sa-legend-item">
+            <span class="sa-legend-dot" style="background:#E44D7B;"></span> ריק
+        </span>
+        <span class="sa-legend-item">
+            <span class="sa-legend-dot" style="background:#E8913A;"></span> חלקי
+        </span>
+        <span class="sa-legend-item">
+            <span class="sa-legend-dot" style="background:#22A76A;"></span> מלא
+        </span>
+        <span class="sa-legend-item">
+            <span class="sa-legend-dot" style="background:#E2E8F0;"></span> נעול
+        </span>
+        <span class="sa-legend-item">
+            <span class="sa-legend-dot" style="background:#8469F9;"></span> התאמה מדויקת
+        </span>
+        <span class="sa-legend-item">
+            <span class="sa-legend-dot" style="background:#0EA5E9;"></span> יש מקום
+        </span>
+        <span class="sa-legend-item">
+            <span class="sa-legend-dot" style="background:#FDE68A;"></span> התנגשות
+        </span>
+    </div>
+
+    @* Student Pre-Selection *@
+    <div class="sa-student-toggle">
+        <button id="btnToggleStudents" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-users me-1"></i> בחירת סטודנטים מראש
+        </button>
+        <span id="selectedStudentsCount" class="badge bg-success fs-6" style="display:none;">
+            <i class="fas fa-check me-1"></i> נבחרו <span id="selectedCount">0</span> סטודנטים
+        </span>
+        <button id="btnClearSelection" class="btn btn-sm" style="display:none;">
+            <i class="fas fa-times me-1"></i> נקה בחירה
+        </button>
+    </div>
+    <div id="studentSelectionPanel" class="border rounded p-3 mb-3" style="display:none;">
+        <input type="text" id="txtStudentSearch" class="form-control mb-2" placeholder="חיפוש סטודנט..." />
+        <div class="student-checkbox-list">
+            @foreach (var s in Model.AllStudents)
+            {
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input chk-student"
+                           value="@s.StudentID" id="chk_@s.StudentID" />
+                    <label class="form-check-label" for="chk_@s.StudentID">
+                        @s.FirstName @s.LastName (@s.IDCard) - שנה @s.SchoolYear - @s.StudentInstituteDesc
+                    </label>
+                </div>
+            }
+        </div>
+    </div>
+
+    @* Assignment Grid *@
+    <div id="gridContainer">
+        @await Html.PartialAsync("StudentAssignmentGrid", Model)
+    </div>
+</div>
+
+@* Cell Detail Modal *@
+<div class="modal fade" id="cellDetailModal" tabindex="-1" dir="rtl">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cellDetailTitle"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="cellDetailContainer">
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+﻿.choices__inner {
+    border-top-right-radius: 0.4rem !important;
+    border-top-left-radius: 0.4rem !important;
+    border-radius: 0.4rem;
+    background-color: #fafbff;
+    border-color: transparent;
+}
+
+.choices__list {
+    border-bottom-right-radius: 0.4rem !important;
+    border-bottom-left-radius: 0.4rem !important;
+}
+
+.choices__list--multiple .choices__button {
+    transform: scaleX(-1);
+    margin-right: 0.3rem !important;
+    margin-left: 0 !important;
+    color: white !important;
+    border-color: transparent !important;
+}
+
+.choices__list--multiple .choices__item {
+    padding-right: 0.6rem !important;
+    background-color: #6975EE;
+    border-color: #6975EE;
+}
+
+    .choices__list--multiple .choices__item:focus, .choices__list--multiple .choices__item.is-highlighted {
+        background-color: #626AC3;
+        border-color: #626AC3;
+    }

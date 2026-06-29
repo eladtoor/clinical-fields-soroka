@@ -1,0 +1,74 @@
+@model ClinicalFieldAssignment.Models.Calendar.CalendarVM
+
+@{
+    var monthNames = new string[] { "ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר" };
+}
+
+<div class="cal-cards-grid">
+    @if (Model.Weeks != null && Model.Weeks.Count > 0)
+    {
+        var monthGroups = Model.Weeks
+            .Where(w => w.StartDate.HasValue)
+            .GroupBy(w => new { w.StartDate.Value.Year, w.StartDate.Value.Month })
+            .OrderBy(g => g.Key.Year).ThenBy(g => g.Key.Month)
+            .ToList();
+
+        int index = 0;
+        @foreach (var group in monthGroups)
+        {
+            <div class="cal-month-section">
+                <div class="cal-month-header">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span class="cal-month-name">@monthNames[group.Key.Month - 1]</span>
+                </div>
+                @foreach (var week in group)
+                {
+                    var hasStudents = week.HasAssignedStudents;
+                    var isLocked = week.IsDeleted == true;
+
+                    string cardClass, iconClass, statusText, tooltip;
+
+                    if (hasStudents)
+                    {
+                        cardClass = "cal-card cal-card-assigned";
+                        iconClass = "fas fa-user-graduate";
+                        statusText = "שובצו סטודנטים";
+                        tooltip = "שובצו סטודנטים - לא ניתן לשנות";
+                    }
+                    else if (isLocked)
+                    {
+                        cardClass = "cal-card cal-card-locked";
+                        iconClass = "fas fa-lock";
+                        statusText = "נעול";
+                        tooltip = "נעול - לחץ לפתיחה";
+                    }
+                    else
+                    {
+                        cardClass = "cal-card cal-card-unlocked";
+                        iconClass = "fas fa-lock-open";
+                        statusText = "פתוח";
+                        tooltip = "פתוח - לחץ לנעילה";
+                    }
+
+                    <div class="@cardClass" data-schedule-id="@week.ScheduleID" title="@tooltip" style="--card-index: @index">
+                        <div class="cal-card-icon">
+                            <i class="@iconClass"></i>
+                        </div>
+                        <div class="cal-card-number">שבוע @week.WeekNo</div>
+                        <div class="cal-card-date">@(week.StartDate?.ToString("dd/MM") ?? "-")</div>
+                        <div class="cal-card-status">@statusText</div>
+                    </div>
+
+                    index++;
+                }
+            </div>
+        }
+    }
+    else
+    {
+        <div class="cal-no-data">
+            <i class="fas fa-calendar-xmark"></i>
+            אין שבועות להצגה
+        </div>
+    }
+</div>

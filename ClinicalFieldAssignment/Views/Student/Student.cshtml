@@ -1,0 +1,194 @@
+@model ClinicalFieldAssignment.Models.Student.StudentVM
+@{
+    ViewData["Title"] = "ניהול סטודנטים";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+@* ===== Hidden Unobtrusive AJAX Forms ===== *@
+
+<form id="frmInsert" asp-controller="Student" asp-action="Insert" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#studentTableContainer"
+      data-ajax-success="StudentInsertSuccess"
+      data-ajax-failure="StudentInsertFailure"
+      style="display:none;">
+    <input type="hidden" name="IDCard" id="frmInsert_IDCard" />
+    <input type="hidden" name="FirstName" id="frmInsert_FirstName" />
+    <input type="hidden" name="LastName" id="frmInsert_LastName" />
+    <input type="hidden" name="Email" id="frmInsert_Email" />
+    <input type="hidden" name="Phone" id="frmInsert_Phone" />
+    <input type="hidden" name="SchoolYear" id="frmInsert_SchoolYear" />
+    <input type="hidden" name="Remarks" id="frmInsert_Remarks" />
+    <input type="hidden" name="StudentInstituteID" id="frmInsert_StudentInstituteID" />
+    <input type="hidden" name="Gender" id="frmInsert_Gender" />
+    <input type="hidden" name="OriginalCity" id="frmInsert_OriginalCity" />
+</form>
+
+<form id="frmUpdate" asp-controller="Student" asp-action="Update" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#studentTableContainer"
+      data-ajax-success="StudentUpdateSuccess"
+      data-ajax-failure="StudentUpdateFailure"
+      style="display:none;">
+    <input type="hidden" name="StudentID" id="frmUpdate_StudentID" />
+    <input type="hidden" name="IDCard" id="frmUpdate_IDCard" />
+    <input type="hidden" name="FirstName" id="frmUpdate_FirstName" />
+    <input type="hidden" name="LastName" id="frmUpdate_LastName" />
+    <input type="hidden" name="Email" id="frmUpdate_Email" />
+    <input type="hidden" name="Phone" id="frmUpdate_Phone" />
+    <input type="hidden" name="SchoolYear" id="frmUpdate_SchoolYear" />
+    <input type="hidden" name="Remarks" id="frmUpdate_Remarks" />
+    <input type="hidden" name="StudentInstituteID" id="frmUpdate_StudentInstituteID" />
+    <input type="hidden" name="Gender" id="frmUpdate_Gender" />
+    <input type="hidden" name="OriginalCity" id="frmUpdate_OriginalCity" />
+</form>
+
+<form id="frmDelete" asp-controller="Student" asp-action="Delete" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#studentTableContainer"
+      data-ajax-success="StudentDeleteSuccess"
+      data-ajax-failure="StudentDeleteFailure"
+      style="display:none;">
+    <input type="hidden" name="StudentID" id="frmDelete_StudentID" />
+</form>
+
+@* ===== Page Content ===== *@
+
+<div class="page-body-bordered st-page w-100 mt-4 p-4" dir="rtl">
+
+    @* Page Header *@
+    <div class="st-page-header">
+        <div class="st-page-icon">
+            <i class="fas fa-user-graduate"></i>
+        </div>
+        <div class="st-page-header-text">
+            <h4>ניהול סטודנטים</h4>
+            <div class="st-page-header-sub">הוספה, עריכה ומחיקה של סטודנטים במערכת</div>
+        </div>
+    </div>
+
+    <div class="st-add-bar">
+        <button id="btnAddStudent" class="btn btn-rounded">
+            <i class="fas fa-plus me-1"></i> הוספת סטודנט
+        </button>
+    </div>
+
+    @* Add/Edit Form *@
+    <div id="studentFormContainer" class="st-form-panel" style="display:none;">
+        <input type="hidden" id="txtStudentID" value="0" />
+        <div class="row mb-3">
+            <div class="col-3">
+                <label class="form-label">תעודת זהות</label>
+                <input type="text" id="txtIDCard" class="form-control" maxlength="20" />
+            </div>
+            <div class="col-3">
+                <label class="form-label">שם פרטי</label>
+                <input type="text" id="txtFirstName" class="form-control" maxlength="50" />
+            </div>
+            <div class="col-3">
+                <label class="form-label">שם משפחה</label>
+                <input type="text" id="txtLastName" class="form-control" maxlength="50" />
+            </div>
+            <div class="col-3">
+                <label class="form-label">מוסד לימוד</label>
+                <select id="ddlStudentInstitute" class="form-select" dir="rtl">
+                    <option value="">-- בחר --</option>
+                    @foreach (var o in Model.StudentInstitutes)
+                    {
+                        <option value="@o.StudentInstituteID">@o.StudentInstituteDesc</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-3">
+                <label class="form-label">אימייל</label>
+                <input type="email" id="txtEmail" class="form-control" dir="ltr" maxlength="50" />
+            </div>
+            <div class="col-3">
+                <label class="form-label">טלפון</label>
+                <input type="text" id="txtPhone" class="form-control" dir="ltr" maxlength="20" />
+            </div>
+            <div class="col-3">
+                <label class="form-label">שנת לימודים</label>
+                <select id="txtSchoolYear" class="form-control">
+                    <option value="">בחר...</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                </select>
+            </div>
+            <div class="col-3">
+                <label class="form-label">מגדר</label>
+                <select id="ddlGender" class="form-select">
+                    <option value="">-- בחר --</option>
+                    <option value="1">זכר</option>
+                    <option value="2">נקבה</option>
+                </select>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-12">
+                <label class="form-label">מקום מגורים במקור</label>
+                <input type="text" id="txtOriginalCity" class="form-control" maxlength="100" />
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-12">
+                <label class="form-label">הערות</label>
+                <textarea id="txtRemarks" class="form-control" rows="4" maxlength="1000"></textarea>
+            </div>
+        </div>
+        <div class="row btn-row">
+            <div class="col d-flex justify-content-center gap-3">
+                <button id="btnSaveStudent" class="btn btn-primary btn-panel">
+                    <i class="fas fa-save me-1"></i> שמירה
+                </button>
+                <button id="btnCancelStudent" class="btn btn-secondary btn-panel">
+                    ביטול
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @* Students DataTable *@
+    <div class="row">
+        <div class="col">
+            <div id="studentTableContainer">
+                @await Html.PartialAsync("StudentTable", Model)
+            </div>
+        </div>
+    </div>
+
+    @* Remark Edit Modal *@
+    <div class="modal fade" id="remarkModal" tabindex="-1" dir="rtl">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal"></button>
+                    <h5 class="modal-title flex-grow-1 text-center">
+                        <i class="fas fa-comment-dots me-2"></i> עריכת הערות
+                    </h5>
+                </div>
+                <div class="modal-body">
+                    <textarea id="remarkModalTextarea" class="form-control" rows="8" maxlength="1000" dir="rtl"></textarea>
+                    <div class="form-text text-start mt-1" dir="ltr">
+                        <span id="remarkModalCharCount">0</span> / 1000
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-primary" id="btnRemarkModalConfirm">
+                        <i class="fas fa-check me-1"></i> אישור
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        ביטול
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

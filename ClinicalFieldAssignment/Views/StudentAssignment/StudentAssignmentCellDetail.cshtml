@@ -1,0 +1,135 @@
+@model ClinicalFieldAssignment.Models.StudentAssignment.StudentAssignmentVM
+@{
+    bool isFull = Model.AllocatedStudents.Count >= Model.DetailMaxStudents;
+}
+
+<div dir="rtl">
+    <div class="d-flex gap-2 setting-panels-row">
+        @* ── Week Lock Setting ── *@
+        <div class="modal-setting-panel">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold" style="font-size:0.85rem; color:#475569;">
+                    <i class="fas fa-calendar-week me-1" style="color:#6975EE;"></i> נעילת שבוע
+                </span>
+                @if (Model.DetailIsWeekLocked)
+                {
+                    <button id="btnToggleWeekLock" class="btn btn-warning btn-sm" type="button">
+                        <i class="fas fa-lock me-1"></i> נעול - לחץ לשחרור
+                    </button>
+                }
+                else if (Model.AllocatedStudents.Count > 0)
+                {
+                    <button id="btnToggleWeekLock" class="btn btn-outline-secondary btn-sm" type="button" disabled
+                            title="יש להסיר סטודנטים לפני נעילה">
+                        <i class="fas fa-unlock me-1"></i> נעילת שבוע
+                    </button>
+                }
+                else
+                {
+                    <button id="btnToggleWeekLock" class="btn btn-outline-secondary btn-sm" type="button">
+                        <i class="fas fa-unlock me-1"></i> נעילת שבוע
+                    </button>
+                }
+            </div>
+        </div>
+
+        @* ── Max Students Setting ── *@
+        <div class="modal-setting-panel">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold" style="font-size:0.85rem; color:#475569;">
+                    <i class="fas fa-users me-1" style="color:#6975EE;"></i> מקסימום סטודנטים
+                </span>
+                <div class="d-flex align-items-center gap-2">
+                    <input type="number" id="txtMaxStudents" class="form-control form-control-sm text-center"
+                           value="@Model.DetailMaxStudents" min="0" max="255" style="width:5rem;" />
+                    <button id="btnSaveMax" class="btn btn-outline-primary btn-sm" type="button">
+                        <i class="fas fa-save me-1"></i> שמור
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr />
+
+    @* Allocated students *@
+    <h6 class="fw-bold mb-2">
+        <i class="fas fa-user-check text-success me-1"></i>
+        סטודנטים משובצים (@Model.AllocatedStudents.Count)
+    </h6>
+    @if (Model.AllocatedStudents.Count > 0)
+    {
+        <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
+            <button id="btnRemoveChecked" class="btn btn-sm btn-outline-danger" type="button">
+                <i class="fas fa-minus me-1"></i> הסר מסומנים
+            </button>
+            <button id="btnRemoveAll" class="btn btn-sm btn-danger" type="button">
+                <i class="fas fa-trash me-1"></i> הסר הכל
+            </button>
+            <span class="border-start mx-1" style="height:1.5rem;"></span>
+            <button id="btnTransferChecked" class="btn btn-sm btn-outline-primary" type="button">
+                <i class="fas fa-exchange-alt me-1"></i> העבר מסומנים
+            </button>
+        </div>
+    }
+    <div class="allocated-students-list mb-3">
+        @if (Model.AllocatedStudents.Count == 0)
+        {
+            <div class="text-muted p-2" style="font-size:0.85rem;">אין סטודנטים משובצים</div>
+        }
+        @foreach (var s in Model.AllocatedStudents)
+        {
+            <div class="d-flex justify-content-between align-items-center p-2 border-bottom allocated-student-row">
+                <div class="form-check mb-0">
+                    <input type="checkbox" class="form-check-input chk-allocated"
+                           value="@s.StudentID" id="chkAlloc_@s.StudentID" />
+                    <label class="form-check-label" for="chkAlloc_@s.StudentID">
+                        @s.FirstName @s.LastName (@s.IDCard) - שנה @s.SchoolYear - @s.StudentInstituteDesc
+                    </label>
+                </div>
+            </div>
+        }
+    </div>
+
+    <hr />
+
+    @* Available students *@
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="fw-bold mb-0">
+            <i class="fas fa-user-plus text-primary me-1"></i>
+            סטודנטים זמינים (@Model.AvailableStudents.Count)
+        </h6>
+        @if (Model.AvailableStudents.Count > 0 && !isFull)
+        {
+            <button id="btnAllocateChecked" class="btn btn-sm btn-outline-success" type="button">
+                <i class="fas fa-plus me-1"></i> שבץ מסומנים
+            </button>
+        }
+    </div>
+    @if (isFull)
+    {
+        <div class="alert alert-warning py-2 mb-2">
+            <i class="fas fa-exclamation-triangle me-1"></i>
+            התא מלא (@Model.AllocatedStudents.Count / @Model.DetailMaxStudents) - לא ניתן לשבץ סטודנטים נוספים
+        </div>
+    }
+    <input type="text" id="txtAvailableSearch" class="form-control mb-2" placeholder="חיפוש סטודנט..." />
+    <div class="available-students-list">
+        @if (Model.AvailableStudents.Count == 0)
+        {
+            <div class="text-muted p-2" style="font-size:0.85rem;">אין סטודנטים זמינים</div>
+        }
+        @foreach (var s in Model.AvailableStudents)
+        {
+            <div class="d-flex justify-content-between align-items-center p-2 border-bottom available-student-row">
+                <div class="form-check mb-0">
+                    <input type="checkbox" class="form-check-input chk-available"
+                           value="@s.StudentID" id="chkAvail_@s.StudentID" />
+                    <label class="form-check-label" for="chkAvail_@s.StudentID">
+                        @s.FirstName @s.LastName (@s.IDCard) - שנה @s.SchoolYear - @s.StudentInstituteDesc
+                    </label>
+                </div>
+            </div>
+        }
+    </div>
+</div>

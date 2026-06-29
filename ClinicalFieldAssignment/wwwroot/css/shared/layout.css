@@ -1,0 +1,128 @@
+﻿main {
+    padding-right: 1.6%;
+    padding-left: 1.6%;
+    color: #39507B;
+}
+
+html {
+    /*min-width: 119rem; */ /* 1920x1080 */
+    min-width: 99rem; /* 1600x900 */
+}
+
+body {
+    background-color: #fbfcfe;
+}
+
+.page-body {
+    background-color: white;
+    border-radius: 1rem;
+    padding: 0.6rem;
+}
+
+.page-body-bordered {
+    background-color: white;
+    border-radius: 1rem;
+    padding: 0.6rem;
+    border: 0.12rem solid #bec5ef;
+}
+
+.page-body-grad {
+    background-color: white;
+    border-radius: 1rem;
+    padding: 0.6rem;
+    border: 0.12rem solid transparent;
+    background: linear-gradient(to right, white, white), linear-gradient(to right, whitesmoke, #9569F9);
+    background-clip: padding-box, border-box;
+    background-origin: padding-box, border-box;
+    box-shadow: 0 0.3rem 1rem 0px rgba(12, 38, 143, 0.1);
+}
+
+.page-body-bordered-shadow {
+    background-color: white;
+    border-radius: 1rem;
+    padding: 0.6rem;
+    border: 0.12rem solid #bec5ef;
+    box-shadow: 0 6px 30px 0 rgba(124,104,206,.15);
+}
+
+.page-body-high {
+    background-color: #f4f6ff;
+    border-radius: 1rem;
+    padding: 0.6rem;
+    border-color: white;
+    border-width: 0.375rem;
+    box-shadow: 0 .5rem 1rem rgba(167, 171, 197, .4);
+    border-style: solid;
+    border-radius: 1rem;
+}
+
+.page-area {
+    border-radius: 0.75rem;
+    border: 0.12rem solid #F1F3F5;
+    background: #FAFBFF;
+}
+
+/*Special Buttons*/
+
+.btn-grad {
+    border-right: double .34rem transparent;
+    border-radius: 1.25rem;
+    background-color: #fff;
+    min-height: 2.3rem;
+}
+
+    .btn-grad div {
+        vertical-align: middle;
+        text-align: center;
+        width: 100%;
+        padding-top: 0.3rem;
+        user-select: none;
+    }
+
+.btn-grad-1 {
+    background-image: linear-gradient(white, white), linear-gradient(#6951d2, #b4559f);
+    box-shadow: 0 10px 20px rgba(168, 172, 197, .43);
+    background-clip: content-box, border-box;
+}
+
+    .btn-grad-1:hover {
+        box-shadow: 0 10px 20px rgba(131, 104, 206, .34);
+    }
+
+    .btn-grad-1:active {
+        background-image: linear-gradient(white, white), linear-gradient(#6951d2, #6951d2);
+        box-shadow: none;
+        border: double .18rem transparent;
+    }
+
+.btn-grad-2 {
+    background-image: linear-gradient(white, white), linear-gradient(#5add84, #4bb0d6);
+    box-shadow: 0 10px 20px rgba(168, 172, 197, .43);
+    background-clip: content-box, border-box;
+}
+
+    .btn-grad-2:hover {
+        box-shadow: 0 10px 20px rgba(76, 180, 208, .25);
+    }
+
+    .btn-grad-2:active {
+        background-image: linear-gradient(white, white), linear-gradient(#5add84, #5add84);
+        box-shadow: none;
+        border: double .18rem transparent;
+    }
+
+.btn-grad-3 {
+    box-shadow: 0 10px 20px rgba(255, 180, 124, .3);
+    background: linear-gradient(168.4deg, #f8bb1f -.84%, #ff7e3e 95.09%), linear-gradient(#d4570e, #d4570e);
+    background-clip: content-box, border-box;
+}
+
+    .btn-grad-3:hover {
+        box-shadow: 0 10px 20px rgba(213, 88, 15, .25);
+    }
+
+    .btn-grad-3:active {
+        box-shadow: none;
+        border: double .18rem transparent;
+        background: linear-gradient(168.4deg, #f8bb1f -.84%, #ff7e3e 95.09%), linear-gradient(#ff7e3e, #ff7e3e);
+    }

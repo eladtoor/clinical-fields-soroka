@@ -1,0 +1,159 @@
+/* ===== DivisionalReport Page ===== */
+
+.dr-page {
+    padding: 20px 30px;
+}
+
+/* Filter */
+.dr-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dr-filter-label {
+    margin-bottom: 0;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dr-division-select {
+    width: 180px;
+}
+
+.dr-year-select {
+    width: 120px;
+}
+
+.dr-institute-select {
+    width: 180px;
+}
+
+/* Report header */
+.dr-report-header {
+    text-align: center;
+}
+
+.dr-report-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+/* Export button */
+.dr-btn-export {
+    font-weight: 500;
+}
+
+/* Table */
+.dr-table {
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+/* Month header row */
+.dr-month-row td {
+    background-color: #5c6bc0;
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 10px 8px;
+    border-top: 3px solid #3949ab !important;
+}
+
+/* Week numbers sub-header */
+.dr-week-header-row td {
+    background-color: #7986cb;
+    color: #fff;
+    text-align: center;
+    font-weight: 600;
+    padding: 6px 8px;
+}
+
+.dr-week-num {
+    font-size: 0.95rem;
+}
+
+.dr-week-date {
+    font-size: 0.75rem;
+    font-weight: 400;
+    opacity: 0.85;
+    direction: ltr;
+}
+
+/* Unit name cell */
+.dr-unit-cell {
+    vertical-align: middle;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    background-color: #e8eaf6;
+    white-space: nowrap;
+    min-width: 100px;
+    border-left: 2.5px solid #5c6bc0 !important;
+}
+
+/* Week data cells */
+.dr-week-cell {
+    vertical-align: top;
+    padding: 6px 8px;
+    min-width: 150px;
+}
+
+/* Unit row separator */
+.dr-unit-row td {
+    border-bottom: 1px solid #c5cae9;
+}
+
+/* Student card inside a cell */
+.dr-student {
+    padding: 5px 8px;
+    margin-bottom: 4px;
+    background-color: #f9fbe7;
+    border: 1px solid #dcedc8;
+    border-radius: 4px;
+}
+
+.dr-student:last-child {
+    margin-bottom: 0;
+}
+
+.dr-student-name {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #333;
+}
+
+.dr-student-id {
+    display: block;
+    font-size: 0.78rem;
+    color: #666;
+    direction: ltr;
+    text-align: right;
+}
+
+.dr-student-detail {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+}
+
+/* No data state */
+.dr-no-data {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.dr-no-data-icon {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.dr-no-data-text {
+    font-size: 1.1rem;
+}

@@ -1,0 +1,196 @@
+@model ClinicalFieldAssignment.Models.AnnualOccupancyReport.AnnualOccupancyReportVM
+
+@if (Model.Units.Count > 0)
+{
+    <div class="aor-report-header mb-3">
+        <span class="aor-report-title">
+            @Model.SelectedDivisionDesc - @Model.SelectedYear
+            @if (!string.IsNullOrEmpty(Model.SelectedStudentInstituteDesc))
+            {
+                <text>- @Model.SelectedStudentInstituteDesc</text>
+            }
+        </span>
+    </div>
+
+    <div class="d-flex justify-content-start mb-3">
+        <button id="btnAorExportExcel" class="btn btn-success aor-btn-export"
+                data-division-id="@Model.SelectedDivisionID" data-year="@Model.SelectedYear"
+                data-student-institute-id="@Model.SelectedStudentInstituteID">
+            <i class="fas fa-file-excel me-1"></i> יצוא לאקסל
+        </button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered aor-table mb-0">
+            <thead>
+                <tr class="aor-month-row">
+                    <th rowspan="2" class="aor-unit-header">יחידה</th>
+                    <th rowspan="2" class="aor-coord-header">רכז</th>
+                    @for (int m = 0; m < Model.Months.Count; m++)
+                    {
+                        var month = Model.Months[m];
+                        var monthClass = m % 2 == 0 ? "month-a" : "month-b";
+                        var dividerClass = m > 0 ? " aor-month-start" : "";
+                        <th colspan="@month.WeekCount" class="aor-month-cell @monthClass@dividerClass">@month.MonthName</th>
+                    }
+                    <th rowspan="2" class="aor-summary-header aor-month-start">מספר שבועות</th>
+                    <th rowspan="2" class="aor-summary-header">מספר סטודנטים</th>
+                    <th rowspan="2" class="aor-summary-header">ממוצע</th>
+                    <th rowspan="2" class="aor-summary-header">אחוז תפוסה</th>
+                </tr>
+                <tr class="aor-week-header-row">
+                    @for (int m = 0; m < Model.Months.Count; m++)
+                    {
+                        var monthClass = m % 2 == 0 ? "month-a" : "month-b";
+                        for (int wIdx = 0; wIdx < Model.Months[m].WeekHeaders.Count; wIdx++)
+                        {
+                            var wk = Model.Months[m].WeekHeaders[wIdx];
+                            var dividerClass = m > 0 && wIdx == 0 ? " aor-month-start" : "";
+                            <th class="aor-week-header @monthClass@dividerClass">
+                                @wk.WeekInMonth
+                                <br />
+                                <small>@(wk.StartDate?.ToString("d/M"))</small>
+                            </th>
+                        }
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var unit in Model.Units)
+                {
+                    int flat = 0;
+                    <tr>
+                        <td class="aor-unit-cell">@unit.UnitName</td>
+                        <td class="aor-coord-cell">
+                            @if (unit.Coordinators.Count == 0)
+                            {
+                                <span>-</span>
+                            }
+                            else
+                            {
+                                foreach (var co in unit.Coordinators)
+                                {
+                                    <div class="aor-coord-item">
+                                        <div class="aor-coord-name">@co.CoordinatorName</div>
+                                        @if (co.FromDate.HasValue || co.ToDate.HasValue)
+                                        {
+                                            <div class="aor-coord-dates">@(co.FromDate?.ToString("d/M/yy")) - @(co.ToDate?.ToString("d/M/yy"))</div>
+                                        }
+                                    </div>
+                                }
+                            }
+                        </td>
+                        @for (int m = 0; m < Model.Months.Count; m++)
+                        {
+                            var monthClass = m % 2 == 0 ? "month-a" : "month-b";
+                            for (int wIdx = 0; wIdx < Model.Months[m].WeekHeaders.Count; wIdx++)
+                            {
+                                var dividerClass = m > 0 && wIdx == 0 ? " aor-month-start" : "";
+                                var wk = unit.Weeks[flat];
+                                flat++;
+                                if (wk.IsLocked)
+                                {
+                                    <td class="aor-cell aor-cell-locked @monthClass@dividerClass">
+                                        <i class="fas fa-lock"></i>
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td class="aor-cell @monthClass@dividerClass">
+                                        <div class="aor-assigned">@wk.AssignedCount</div>
+                                        <div class="aor-capacity">@wk.Capacity</div>
+                                    </td>
+                                }
+                            }
+                        }
+                        <td class="aor-weeks-count aor-month-start">@unit.ActiveWeekCount</td>
+                        <td class="aor-weeks-count">@unit.UniqueStudentCount</td>
+                        <td class="aor-avg-cell">
+                            @if (unit.AvgAssigned.HasValue && unit.AvgCapacity.HasValue)
+                            {
+                                <div class="aor-assigned">@unit.AvgAssigned.Value.ToString("0.0")</div>
+                                <div class="aor-capacity">@unit.AvgCapacity.Value.ToString("0.0")</div>
+                            }
+                            else
+                            {
+                                <span>-</span>
+                            }
+                        </td>
+                        <td class="aor-occupancy-cell">
+                            @if (unit.OccupancyPercent.HasValue)
+                            {
+                                <div class="aor-assigned"><span dir="ltr">@unit.TotalAssigned / @unit.TotalCapacity</span></div>
+                                <div class="aor-capacity">@unit.OccupancyPercent.Value%</div>
+                            }
+                            else
+                            {
+                                <span>-</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="aor-summary-row">
+                    <td class="aor-unit-cell">ממוצע חטיבה</td>
+                    <td class="aor-coord-cell"></td>
+                    @{
+                        int sFlat = 0;
+                    }
+                    @for (int m = 0; m < Model.Months.Count; m++)
+                    {
+                        var monthClass = m % 2 == 0 ? "month-a" : "month-b";
+                        for (int wIdx = 0; wIdx < Model.Months[m].WeekHeaders.Count; wIdx++)
+                        {
+                            var dividerClass = m > 0 && wIdx == 0 ? " aor-month-start" : "";
+                            var colTotal = Model.WeekTotals[sFlat];
+                            sFlat++;
+                            <td class="aor-cell @monthClass@dividerClass">
+                                @if (colTotal.TotalAssigned.HasValue && colTotal.TotalCapacity.HasValue)
+                                {
+                                    <div class="aor-assigned">@colTotal.TotalAssigned.Value</div>
+                                    <div class="aor-capacity">@colTotal.TotalCapacity.Value</div>
+                                }
+                                else
+                                {
+                                    <span>-</span>
+                                }
+                            </td>
+                        }
+                    }
+                    <td class="aor-weeks-count aor-month-start">@(Model.AvgActiveWeekCount.HasValue ? Model.AvgActiveWeekCount.Value.ToString("0.0") : "-")</td>
+                    <td class="aor-weeks-count">@Model.DivisionUniqueStudentCount</td>
+                    <td class="aor-avg-cell">
+                        @if (Model.AvgOfAvgAssigned.HasValue && Model.AvgOfAvgCapacity.HasValue)
+                        {
+                            <div class="aor-assigned">@Model.AvgOfAvgAssigned.Value.ToString("0.0")</div>
+                            <div class="aor-capacity">@Model.AvgOfAvgCapacity.Value.ToString("0.0")</div>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    </td>
+                    <td class="aor-occupancy-cell">
+                        @if (Model.OccupancyPercentAll.HasValue)
+                        {
+                            <div class="aor-assigned"><span dir="ltr">@Model.TotalAssignedAll / @Model.TotalCapacityAll</span></div>
+                            <div class="aor-capacity">@Model.OccupancyPercentAll.Value%</div>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}
+else
+{
+    <div class="aor-no-data">
+        <span class="aor-no-data-icon"><i class="fas fa-calendar-xmark"></i></span>
+        <span class="aor-no-data-text">לא נמצאו נתונים לחטיבה ושנה שנבחרו</span>
+    </div>
+}

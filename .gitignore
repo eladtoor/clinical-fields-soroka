@@ -1,0 +1,36 @@
+## .NET / Visual Studio
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet
+**/packages/*
+*.nupkg
+**/[Pp]ackages/
+
+# Publish output
+publish/
+
+# User-specific files
+*.rsuser
+*.dbmdl
+*.jfm
+launchSettings.json
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store

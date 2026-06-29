@@ -1,0 +1,57 @@
+﻿/*23/04/2025*/
+
+.dt-container td {
+    text-align: center;
+}
+
+table.dataTable thead th {
+    text-align: center;
+}
+
+.dt-container .me-auto:dir(rtl) {
+    margin-right: unset !important;
+}
+
+.dt-container .ms-auto:dir(rtl) {
+    margin-left: unset !important;
+}
+
+table.dataTable th.dt-type-numeric, table.dataTable th.dt-type-date, table.dataTable td.dt-type-numeric, table.dataTable td.dt-type-date {
+    text-align: center;
+}
+
+.page-item:first-child .page-link:dir(rtl) {
+    border-top-right-radius: var(--bs-pagination-border-radius);
+    border-bottom-right-radius: var(--bs-pagination-border-radius);
+    border-top-left-radius: unset;
+    border-bottom-left-radius: unset;
+}
+
+.page-item:last-child .page-link:dir(rtl) {
+    border-top-left-radius: var(--bs-pagination-border-radius);
+    border-bottom-left-radius: var(--bs-pagination-border-radius);
+    border-top-right-radius: unset;
+    border-bottom-right-radius: unset;
+}
+
+.page-link.active, .active > .page-link {
+    z-index: 3;
+    color: white;
+    background-color: #6975EE;
+    border-color: #6975EE;
+}
+
+
+    .page-link.active, .active > .page-link:hover {
+        background-color: #7A85FC;
+        border-color: #7A85FC;
+    }
+
+.page-link {
+    color: #6975EE;
+}
+
+    .page-link:hover {
+        background-color: #F7F6FB;
+    }
+

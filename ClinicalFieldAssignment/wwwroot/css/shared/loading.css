@@ -1,0 +1,33 @@
+﻿/*
+    Version: 1.0
+    Date: 18/12/2019 
+*/
+
+
+#LoadingSpinner {
+    font-size: 6rem;
+    color: #626AC3;
+    z-index: 10001;
+    top: calc(50% - 3rem);
+    right: calc(50% - 3rem);
+    position: fixed;
+}
+
+
+#Loading {
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+    z-index: 10000;
+    top: 0;
+    right: 0;
+    transition-delay: 0.5s;
+    transition-duration: 0;
+    transition-property: all;
+    position: fixed;
+    background-color: rgba(180,180,180,0.5);
+}
+
+    #Loading:hover {
+        opacity: 1;
+    }

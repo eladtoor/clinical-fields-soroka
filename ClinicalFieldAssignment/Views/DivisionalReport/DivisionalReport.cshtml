@@ -1,0 +1,68 @@
+@model ClinicalFieldAssignment.Models.DivisionalReport.DivisionalReportVM
+@{
+    ViewData["Title"] = "דוח חטיבתי";
+}
+
+@* ===== Hidden Unobtrusive AJAX Forms ===== *@
+
+<form id="frmGetReport" asp-controller="DivisionalReport" asp-action="GetReport" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#reportContent"
+      data-ajax-success="DivisionalReportGetReportSuccess"
+      data-ajax-failure="DivisionalReportGetReportFailure"
+      style="display:none;">
+    <input type="hidden" name="DivisionID" id="frmGetReport_DivisionID" />
+    <input type="hidden" name="Year" id="frmGetReport_Year" />
+    <input type="hidden" name="StudentInstituteID" id="frmGetReport_StudentInstituteID" />
+</form>
+
+@* ===== Page Content ===== *@
+
+<div class="page-body-bordered-shadow dr-page w-100 mt-4" dir="rtl">
+
+    <h4 class="fw-bold text-center mb-3">דוח חטיבתי</h4>
+
+    @* Filters *@
+    <div class="d-flex justify-content-start mb-3 gap-4">
+        <div class="dr-filter-group">
+            <label class="form-label dr-filter-label">חטיבה</label>
+            <select id="ddlDivision" class="form-select dr-division-select" dir="rtl">
+                <option value="">-- בחר חטיבה --</option>
+                @foreach (var d in Model.Divisions)
+                {
+                    <option value="@d.DivisionID">@d.DivisionDesc</option>
+                }
+            </select>
+        </div>
+        <div class="dr-filter-group">
+            <label class="form-label dr-filter-label">שנה</label>
+            <select id="ddlYear" class="form-select dr-year-select" dir="rtl">
+                @foreach (var y in Model.Years)
+                {
+                    if (y.Year == Model.SelectedYear)
+                    {
+                        <option value="@y.Year" selected>@y.Year</option>
+                    }
+                    else
+                    {
+                        <option value="@y.Year">@y.Year</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="dr-filter-group">
+            <label class="form-label dr-filter-label">מוסד לימודים</label>
+            <select id="ddlStudentInstitute" class="form-select dr-institute-select" dir="rtl">
+                <option value="">הכל</option>
+                @foreach (var o in Model.StudentInstitutes)
+                {
+                    <option value="@o.StudentInstituteID">@o.StudentInstituteDesc</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    @* Report Content Container (filled by AJAX) *@
+    <div id="reportContent"></div>
+
+</div>

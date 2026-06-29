@@ -1,0 +1,68 @@
+@model ClinicalFieldAssignment.Models.AnnualOccupancyReport.AnnualOccupancyReportVM
+@{
+    ViewData["Title"] = "דוח תפוסה שנתי";
+}
+
+@* ===== Hidden Unobtrusive AJAX Forms ===== *@
+
+<form id="frmAorGetReport" asp-controller="AnnualOccupancyReport" asp-action="GetReport" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#aorReportContent"
+      data-ajax-success="AnnualOccupancyReportGetReportSuccess"
+      data-ajax-failure="AnnualOccupancyReportGetReportFailure"
+      style="display:none;">
+    <input type="hidden" name="DivisionID" id="frmAorGetReport_DivisionID" />
+    <input type="hidden" name="Year" id="frmAorGetReport_Year" />
+    <input type="hidden" name="StudentInstituteID" id="frmAorGetReport_StudentInstituteID" />
+</form>
+
+@* ===== Page Content ===== *@
+
+<div class="page-body-bordered-shadow aor-page w-100 mt-4" dir="rtl">
+
+    <h4 class="fw-bold text-center mb-3">דוח תפוסה שנתי</h4>
+
+    @* Filters *@
+    <div class="d-flex justify-content-start mb-3 gap-4">
+        <div class="aor-filter-group">
+            <label class="form-label aor-filter-label">חטיבה</label>
+            <select id="ddlAorDivision" class="form-select aor-division-select" dir="rtl">
+                <option value="">-- בחר חטיבה --</option>
+                @foreach (var d in Model.Divisions)
+                {
+                    <option value="@d.DivisionID">@d.DivisionDesc</option>
+                }
+            </select>
+        </div>
+        <div class="aor-filter-group">
+            <label class="form-label aor-filter-label">שנה</label>
+            <select id="ddlAorYear" class="form-select aor-year-select" dir="rtl">
+                @foreach (var y in Model.Years)
+                {
+                    if (y.Year == Model.SelectedYear)
+                    {
+                        <option value="@y.Year" selected>@y.Year</option>
+                    }
+                    else
+                    {
+                        <option value="@y.Year">@y.Year</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="aor-filter-group">
+            <label class="form-label aor-filter-label">מוסד לימודים</label>
+            <select id="ddlAorStudentInstitute" class="form-select aor-institute-select" dir="rtl">
+                <option value="">הכל</option>
+                @foreach (var o in Model.StudentInstitutes)
+                {
+                    <option value="@o.StudentInstituteID">@o.StudentInstituteDesc</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    @* Report Content Container (filled by AJAX) *@
+    <div id="aorReportContent"></div>
+
+</div>

@@ -1,0 +1,91 @@
+﻿/*
+    version 1.0
+    10/06/2024
+*/
+
+
+#loginHeader {
+    padding-bottom: 0.7rem;
+}
+
+#loginInputRow {
+    padding-top: 0.4rem;
+}
+
+    #loginInputRow div {
+        padding-top: 0.5rem;
+    }
+
+
+        #loginInputRow div * {
+            display: inline-block;
+        }
+
+        #loginInputRow div label {
+            width: 5rem;
+            text-align: left;
+            padding-left: 1rem;
+            font-weight: bold;
+        }
+
+        #loginInputRow div input, #loginInputRow div select {
+            width: 14rem;
+        }
+
+#loginModal {
+    overflow-x: auto;
+    background-color: #434343;
+}
+
+    #loginModal .modal-dialog {
+        min-width: 32.5rem;
+    }
+
+    #loginModal .modal-content {
+        height: 28.125rem;
+        background-image: url("~/img/login/LoginBackground.png");
+    }
+
+
+.loginButtonRow {
+    margin: auto;
+    width: 13.6rem;
+    margin-top: 0.62rem;
+    margin-bottom: 0.62rem;
+    padding-top: 0.3rem;
+    padding-bottom: 0.5rem;
+}
+
+#loginNotification {
+    padding-top: 0.6rem;
+}
+
+    #loginNotification p {
+        color: #9D1604;
+        font-size: 0.815rem;
+        height: 1rem;
+        margin-bottom: 0;
+        margin-right: auto;
+        margin-left: auto;
+        text-align: center;
+        font-weight: bold;
+    }
+
+
+
+#loginErrorP {
+    color: #9D1604;
+    font-size: smaller;
+    margin-bottom: 0.31rem;
+    text-align: center;
+    width: 100%;
+    padding-right: 2.9rem;
+}
+
+.loginButtonRow .btn {
+    width: 6rem;
+}
+
+#btnLoginSubmit {
+    margin-left: 0.5rem;
+}

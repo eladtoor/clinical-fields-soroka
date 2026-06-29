@@ -1,0 +1,57 @@
+@model ClinicalFieldAssignment.Models.StudentSummaryReport.StudentSummaryReportVM
+@{
+    ViewData["Title"] = "דוח סיכום סטודנטים";
+}
+
+@* ===== Hidden Unobtrusive AJAX Forms ===== *@
+
+<form id="frmGetReport" asp-controller="StudentSummaryReport" asp-action="GetReport" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#reportContent"
+      data-ajax-success="StudentSummaryReportGetReportSuccess"
+      data-ajax-failure="StudentSummaryReportGetReportFailure"
+      style="display:none;">
+    <input type="hidden" name="Year" id="frmGetReport_Year" />
+    <input type="hidden" name="StudentInstituteID" id="frmGetReport_StudentInstituteID" />
+</form>
+
+@* ===== Page Content ===== *@
+
+<div class="page-body-bordered-shadow ssr-page w-100 mt-4" dir="rtl">
+
+    <h4 class="fw-bold text-center mb-3">דוח סיכום סטודנטים</h4>
+
+    @* Filters *@
+    <div class="d-flex justify-content-start mb-3 gap-4">
+        <div class="ssr-filter-group">
+            <label class="form-label ssr-filter-label">שנה</label>
+            <select id="ddlYear" class="form-select ssr-year-select" dir="rtl">
+                @foreach (var y in Model.Years)
+                {
+                    if (y.Year == Model.SelectedYear)
+                    {
+                        <option value="@y.Year" selected>@y.Year</option>
+                    }
+                    else
+                    {
+                        <option value="@y.Year">@y.Year</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="ssr-filter-group">
+            <label class="form-label ssr-filter-label">מוסד לימודים</label>
+            <select id="ddlStudentInstitute" class="form-select ssr-institute-select" dir="rtl">
+                <option value="">הכל</option>
+                @foreach (var o in Model.StudentInstitutes)
+                {
+                    <option value="@o.StudentInstituteID">@o.StudentInstituteDesc</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    @* Report Content Container (filled by AJAX) *@
+    <div id="reportContent"></div>
+
+</div>

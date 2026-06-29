@@ -1,0 +1,432 @@
+/* ===================================================================
+   Calendar — Clinical Schedule Lock Management
+   Toggle weekly schedule lock/unlock state
+   ===================================================================
+   Aesthetic: "Ward Board" — matching StudentAssignment design language.
+   Typography: Rubik (Hebrew-optimized geometric sans-serif)
+   =================================================================== */
+
+/* ===== Page Scope ===== */
+
+.cal-page {
+    font-family: 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #2D3A5C;
+}
+
+/* ===== Page Header ===== */
+
+.cal-page-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #EEF2FF;
+}
+
+.cal-page-icon {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 0.85rem;
+    background: linear-gradient(135deg, #8469F9 0%, #8469F9 50%, #6975EE 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(132, 105, 249, 0.3);
+}
+
+.cal-page-header-text h4 {
+    font-weight: 700;
+    font-size: 1.45rem;
+    margin: 0;
+    color: #1E293B;
+    letter-spacing: -0.01em;
+}
+
+.cal-page-header-sub {
+    font-size: 0.8rem;
+    color: #64748B;
+    margin-top: 0.15rem;
+    font-weight: 400;
+}
+
+/* ===== Filter Toolbar ===== */
+
+.cal-filters {
+    background: linear-gradient(135deg, #F8FAFF 0%, #F1F5FF 100%);
+    border: 1px solid #E0E7FF;
+    border-radius: 0.75rem;
+    padding: 0.9rem 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(105, 117, 238, 0.04);
+}
+
+.cal-filters .form-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #6975EE;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.3rem;
+}
+
+.cal-filters .form-select {
+    border-color: #C7D2FE;
+    border-radius: 0.5rem;
+    font-size: 0.88rem;
+    min-width: 8rem;
+    background-color: white;
+    color: #334155;
+    font-weight: 500;
+    font-family: 'Rubik', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cal-filters .form-select:focus {
+    border-color: #8469F9;
+    box-shadow: 0 0 0 3px rgba(132, 105, 249, 0.12);
+}
+
+/* ===== Create Year Button ===== */
+
+.cal-btn-create-year {
+    background: linear-gradient(135deg, #8469F9 0%, #6975EE 100%);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: 'Rubik', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(132, 105, 249, 0.3);
+}
+
+.cal-btn-create-year:hover {
+    background: linear-gradient(135deg, #7558E8 0%, #5A64DD 100%);
+    box-shadow: 0 4px 14px rgba(132, 105, 249, 0.4);
+    transform: translateY(-1px);
+    color: white;
+}
+
+.cal-btn-create-year:active {
+    transform: translateY(0);
+}
+
+.cal-btn-create-year.disabled {
+    background: #CBD5E1;
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.cal-btn-create-year.disabled:hover {
+    background: #CBD5E1;
+    box-shadow: none;
+    transform: none;
+}
+
+/* ===== Color Legend ===== */
+
+.cal-legend {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.55rem 1.1rem;
+    background: white;
+    border: 1px solid #E8ECF4;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.78rem;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.cal-legend-title {
+    font-weight: 700;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.cal-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.cal-legend-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 3px;
+    display: inline-block;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== Week Cards Grid ===== */
+
+.cal-cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.5rem 0.15rem;
+}
+
+/* ===== Month Sections ===== */
+
+.cal-month-section {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.45rem;
+    width: 100%;
+}
+
+.cal-month-header {
+    font-family: 'Rubik', sans-serif;
+    color: #6975EE;
+    background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+    border: 1.5px solid #C7D2FE;
+    border-radius: 0.6rem;
+    padding: 0.5rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    width: 5rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.cal-month-header i {
+    font-size: 0.9rem;
+    opacity: 0.6;
+    margin-bottom: 0.1rem;
+}
+
+.cal-month-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+/* ===== Individual Week Card (Compact Chip) ===== */
+
+.cal-card {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1.5px solid transparent;
+    user-select: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    width: auto;
+    flex-shrink: 0;
+}
+
+.cal-card:hover {
+    transform: translateY(-2px);
+}
+
+/* --- Unlocked State (green) --- */
+
+.cal-card-unlocked {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+    color: #166534;
+}
+
+.cal-card-unlocked:hover {
+    border-color: #22C55E;
+    box-shadow: 0 4px 14px rgba(34, 197, 94, 0.2);
+}
+
+.cal-card-unlocked .cal-card-icon {
+    color: #22C55E;
+}
+
+.cal-card-unlocked .cal-card-status {
+    background: rgba(34, 197, 94, 0.15);
+    color: #16A34A;
+}
+
+/* --- Locked State (red) --- */
+
+.cal-card-locked {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: #991B1B;
+}
+
+.cal-card-locked:hover {
+    border-color: #EF4444;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.2);
+}
+
+.cal-card-locked .cal-card-icon {
+    color: #EF4444;
+}
+
+.cal-card-locked .cal-card-status {
+    background: rgba(239, 68, 68, 0.15);
+    color: #DC2626;
+}
+
+/* --- Assigned Students State (amber) --- */
+
+.cal-card-assigned {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #92400E;
+    cursor: default;
+    pointer-events: none;
+}
+
+.cal-card-assigned:hover {
+    transform: none;
+    border-color: #FDE68A;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.cal-card-assigned .cal-card-icon {
+    color: #F59E0B;
+}
+
+.cal-card-assigned .cal-card-status {
+    background: rgba(245, 158, 11, 0.15);
+    color: #D97706;
+}
+
+/* ===== Card Inner Elements ===== */
+
+.cal-card-icon {
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    width: 1.5rem;
+    text-align: center;
+    transition: transform 0.25s ease;
+}
+
+.cal-card:hover .cal-card-icon {
+    transform: scale(1.15);
+}
+
+.cal-card-number {
+    font-weight: 600;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.cal-card-date {
+    font-size: 0.9rem;
+    opacity: 0.65;
+    white-space: nowrap;
+}
+
+.cal-card-status {
+    padding: 0.16rem 0.6rem;
+    border-radius: 2rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+/* ===== No Data State ===== */
+
+.cal-no-data {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #94A3B8;
+    font-size: 0.95rem;
+}
+
+.cal-no-data i {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+    color: #CBD5E1;
+}
+
+/* ===== Entrance Animations ===== */
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cal-page .cal-page-header {
+    animation: fadeSlideUp 0.35s ease-out both;
+}
+
+.cal-page .cal-filters {
+    animation: fadeSlideUp 0.35s ease-out 0.05s both;
+}
+
+.cal-page .cal-legend {
+    animation: fadeSlideUp 0.35s ease-out 0.1s both;
+}
+
+.cal-page #weekCardsContainer {
+    animation: fadeSlideUp 0.35s ease-out 0.15s both;
+}
+
+/* ===== Card Entrance Animation ===== */
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateX(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.cal-card {
+    animation: cardAppear 0.2s ease-out both;
+    animation-delay: calc(var(--card-index, 0) * 0.025s);
+}
+
+/* ===== Responsive: Stack on Narrow Viewports ===== */
+
+@media (max-width: 576px) {
+    .cal-month-section {
+        flex-direction: column;
+    }
+
+    .cal-month-header {
+        flex-direction: row;
+        min-width: unset;
+        width: 100%;
+        padding: 0.4rem 0.8rem;
+        gap: 0.4rem;
+    }
+
+    .cal-card {
+        width: 100%;
+        flex-shrink: 1;
+    }
+}

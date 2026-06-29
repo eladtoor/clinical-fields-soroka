@@ -1,0 +1,455 @@
+/* ===================================================================
+   Student Management — CRUD Page
+   Clinical student records management
+   ===================================================================
+   Aesthetic: "Ward Board" — matching StudentAssignment & WeekLock
+   design language. Polished clinical dashboard with institutional
+   authority and warm professionalism.
+   Typography: Rubik (Hebrew-optimized geometric sans-serif)
+   =================================================================== */
+
+/* ===== Page Scope ===== */
+
+.st-page {
+    font-family: 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #2D3A5C;
+}
+
+/* ===== Page Header ===== */
+
+.st-page-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #EEF2FF;
+}
+
+.st-page-icon {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 0.85rem;
+    background: linear-gradient(135deg, #8469F9 0%, #8469F9 50%, #6975EE 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(132, 105, 249, 0.3);
+}
+
+.st-page-header-text h4 {
+    font-weight: 700;
+    font-size: 1.45rem;
+    margin: 0;
+    color: #1E293B;
+    letter-spacing: -0.01em;
+}
+
+.st-page-header-sub {
+    font-size: 0.8rem;
+    color: #64748B;
+    margin-top: 0.15rem;
+    font-weight: 400;
+}
+
+/* ===== Add Button Bar ===== */
+
+.st-add-bar {
+    display: flex;
+    justify-content: start;
+    margin-bottom: 1rem;
+}
+
+.st-add-bar .btn-rounded {
+    border-radius: 2rem;
+    font-weight: 500;
+    border: 1.5px solid #C7D2FE;
+    color: #6975EE;
+    background: white;
+    padding: 0.45rem 1.3rem;
+    font-size: 0.88rem;
+    font-family: 'Rubik', sans-serif;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 4px rgba(105, 117, 238, 0.06);
+}
+
+.st-add-bar .btn-rounded:hover {
+    background: #EEF2FF;
+    border-color: #8469F9;
+    color: #8469F9;
+    box-shadow: 0 3px 10px rgba(105, 117, 238, 0.12);
+    transform: translateY(-1px);
+}
+
+.st-add-bar .btn-rounded:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(105, 117, 238, 0.08);
+}
+
+/* ===== Form Panel ===== */
+
+.st-form-panel {
+    background: linear-gradient(135deg, #F8FAFF 0%, #F1F5FF 100%);
+    border: 1px solid #E0E7FF;
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 3px rgba(105, 117, 238, 0.04);
+    transition: all 0.3s ease;
+}
+
+.st-form-panel .form-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #6975EE;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.3rem;
+}
+
+.st-form-panel .form-control,
+.st-form-panel .form-select {
+    border-color: #C7D2FE;
+    border-radius: 0.5rem;
+    font-size: 0.88rem;
+    background-color: white;
+    color: #334155;
+    font-weight: 500;
+    font-family: 'Rubik', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.st-form-panel .form-control:focus,
+.st-form-panel .form-select:focus {
+    border-color: #8469F9;
+    box-shadow: 0 0 0 3px rgba(132, 105, 249, 0.12);
+}
+
+.st-form-panel .btn-primary {
+    background: linear-gradient(135deg, #8469F9, #6975EE);
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-family: 'Rubik', sans-serif;
+    padding: 0.48rem 1.6rem;
+    font-size: 0.9rem;
+    box-shadow: 0 3px 10px rgba(105, 117, 238, 0.28);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.01em;
+}
+
+.st-form-panel .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 16px rgba(105, 117, 238, 0.35);
+}
+
+.st-form-panel .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(105, 117, 238, 0.25);
+}
+
+.st-form-panel .btn-secondary {
+    background: white;
+    border: 1.5px solid #C7D2FE;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    font-family: 'Rubik', sans-serif;
+    color: #6975EE;
+    padding: 0.48rem 1.6rem;
+    font-size: 0.9rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.st-form-panel .btn-secondary:hover {
+    background: #EEF2FF;
+    border-color: #8469F9;
+    color: #8469F9;
+}
+
+/* ===== Table Enhancement ===== */
+
+.st-page #dtStudents {
+    border-collapse: collapse !important;
+    border-spacing: 0;
+}
+
+.st-page #dtStudents thead th {
+    background: #F8FAFF;
+    color: #6975EE;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.7rem 0.6rem;
+    white-space: nowrap;
+    font-family: 'Rubik', sans-serif;
+}
+
+.st-page #dtStudents tbody td {
+    font-size: 0.88rem;
+    color: #334155;
+    padding: 0.6rem;
+    vertical-align: middle;
+    font-family: 'Rubik', sans-serif;
+}
+
+.st-page #dtStudents tbody tr:hover {
+    background-color: #FAFBFF !important;
+}
+
+.st-page #dtStudents tbody tr.inline-editing {
+    background-color: #f0f1ff !important;
+    box-shadow: inset 3px 0 0 #8469F9;
+}
+
+/* ===== Action Buttons ===== */
+
+.st-page #dtStudents .btn-action {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.82rem;
+    margin: 0 0.1rem;
+    border-radius: 0.4rem;
+    border-width: 1.5px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.st-page #dtStudents .btn-action:hover {
+    transform: scale(1.05);
+}
+
+.st-page #dtStudents .btn-action:active {
+    transform: scale(0.98);
+}
+
+.st-page #dtStudents .btn-edit {
+    color: #6975EE;
+    border-color: #6975EE;
+    background-color: transparent;
+}
+
+.st-page #dtStudents .btn-edit:hover {
+    color: white;
+    background-color: #6975EE;
+    box-shadow: 0 2px 8px rgba(105, 117, 238, 0.3);
+}
+
+.st-page #dtStudents .btn-delete {
+    color: #dc3545;
+    border-color: #dc3545;
+    background-color: transparent;
+}
+
+.st-page #dtStudents .btn-delete:hover {
+    color: white;
+    background-color: #dc3545;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.st-page #dtStudents .btn-inline-save {
+    color: #28a745;
+    border-color: #28a745;
+    background-color: transparent;
+}
+
+.st-page #dtStudents .btn-inline-save:hover {
+    color: white;
+    background-color: #28a745;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.st-page #dtStudents .btn-inline-cancel {
+    color: #6c757d;
+    border-color: #6c757d;
+    background-color: transparent;
+}
+
+.st-page #dtStudents .btn-inline-cancel:hover {
+    color: white;
+    background-color: #6c757d;
+    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3);
+}
+
+/* ===== Inline Edit Inputs ===== */
+
+.st-page #dtStudents .inline-edit-input {
+    font-size: 0.85rem;
+    padding: 0.2rem 0.4rem;
+    min-width: 70px;
+    text-align: right;
+    border-color: #C7D2FE;
+    border-radius: 0.35rem;
+    font-family: 'Rubik', sans-serif;
+}
+
+.st-page #dtStudents .inline-edit-input:focus {
+    border-color: #8469F9;
+    box-shadow: 0 0 0 2px rgba(132, 105, 249, 0.12);
+}
+
+.st-page #dtStudents .inline-edit-input[data-field="email"] {
+    text-align: left;
+}
+
+.st-page #dtStudents select.inline-edit-input {
+    min-width: 100px;
+}
+
+.st-page #dtStudents textarea.cell-edit {
+    font-size: 0.85rem;
+    padding: 0.2rem 0.4rem;
+    text-align: right;
+    border-color: #C7D2FE;
+    border-radius: 0.35rem;
+    font-family: 'Rubik', sans-serif;
+    resize: vertical;
+    min-height: 4.5rem;
+}
+
+.st-page #dtStudents textarea.cell-edit:focus {
+    border-color: #8469F9;
+    box-shadow: 0 0 0 2px rgba(132, 105, 249, 0.12);
+}
+
+/* ===== Remarks Column Truncation ===== */
+
+.st-page #dtStudents td.remarks-cell .cell-display {
+    display: inline-block;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.st-page #dtStudents td.remarks-cell {
+    max-width: 200px;
+    overflow: hidden;
+    word-break: break-word;
+    cursor: help;
+}
+
+.remarks-tooltip .tooltip-inner {
+    max-width: 420px;
+}
+
+/* ===== Remarks Overflow Icon ===== */
+
+.st-page #dtStudents .remarks-overflow-icon {
+    font-size: 0.7rem;
+    color: #8469F9;
+    margin-right: 0.35rem;
+    vertical-align: middle;
+    cursor: help;
+    opacity: 0.7;
+}
+
+/* ===== Entrance Animations ===== */
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.st-page .st-page-header {
+    animation: fadeSlideUp 0.35s ease-out both;
+}
+
+.st-page .st-add-bar {
+    animation: fadeSlideUp 0.35s ease-out 0.05s both;
+}
+
+.st-page .st-form-panel {
+    animation: fadeSlideUp 0.35s ease-out 0.1s both;
+}
+
+.st-page #studentTableContainer {
+    animation: fadeSlideUp 0.35s ease-out 0.15s both;
+}
+
+/* ===== Remark Expand Button ===== */
+
+.st-page #dtStudents .btn-remark-expand {
+    display: block;
+    margin-top: 0.25rem;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.7rem;
+    border: 1px solid #C7D2FE;
+    border-radius: 0.3rem;
+    color: #6975EE;
+    background: white;
+}
+
+.st-page #dtStudents .btn-remark-expand:hover {
+    background: #EEF2FF;
+    border-color: #8469F9;
+    color: #8469F9;
+}
+
+/* ===== Remark Modal ===== */
+
+.st-page #remarkModal .modal-header {
+    background: #F8FAFF;
+    border-bottom-color: #E0E7FF;
+}
+
+.st-page #remarkModal .modal-title {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 600;
+    color: #6975EE;
+    font-size: 1.05rem;
+}
+
+.st-page #remarkModal .modal-body textarea {
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.95rem;
+    border-color: #C7D2FE;
+    border-radius: 0.5rem;
+    text-align: right;
+    resize: vertical;
+    min-height: 12rem;
+}
+
+.st-page #remarkModal .modal-body textarea:focus {
+    border-color: #8469F9;
+    box-shadow: 0 0 0 3px rgba(132, 105, 249, 0.12);
+}
+
+.st-page #remarkModal .modal-footer {
+    border-top-color: #E0E7FF;
+}
+
+.st-page #remarkModal .btn-primary {
+    background: linear-gradient(135deg, #8469F9, #6975EE);
+    border: none;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 600;
+}
+
+.st-page #remarkModal .btn-secondary {
+    background: white;
+    border: 1.5px solid #C7D2FE;
+    color: #6975EE;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 500;
+}
+
+.st-page #remarkModal .btn-secondary:hover {
+    background: #EEF2FF;
+    border-color: #8469F9;
+    color: #8469F9;
+}
+
+.st-page #remarkModal .form-text {
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.78rem;
+    color: #94A3B8;
+}

@@ -1,0 +1,153 @@
+﻿@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment hostingEnv
+@using Microsoft.Extensions.Hosting
+@using Microsoft.AspNetCore.Http
+
+
+@{
+    var session = this.Context.Session;
+    var iDCard = session.GetString("IDCard");
+    var firstName = session.GetString("FirstName");
+    var lastName = session.GetString("LastName");
+    var imgUrl = session.GetObject<string>("SoPic");
+    var userImg = $"{imgUrl}000000000.jpg";
+    if (iDCard != null)
+    {
+        var from = ("000000000" + iDCard).Length - 9;
+        userImg = $"{imgUrl}{("000000000" + iDCard).Substring(from, 9)}.jpg";
+    }
+    var sectorDesc = session.GetString("SectorDesc");
+}
+
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClinicalFieldAssignment</title>
+    @*styles*@
+    @if (hostingEnv.IsDevelopment())
+    {
+        <link rel="stylesheet" href="~/lib/font-awesome/css/all.css" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+        <link rel="stylesheet" href="~/lib/eonasdan/tempus-dominus/dist/css/tempus-dominus.css" />
+        <link rel="stylesheet" href="~/lib/datatables.net-bs5/datatables.bootstrap5.css" />
+        <link rel="stylesheet" href="~/lib/sweetalert2/sweetalert2.css" />
+        <link rel="stylesheet" href="~/lib/choices.js/choices.css" />
+        <link rel="stylesheet" href="~/css/bundle.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="~/css/bundle.css" />
+    }
+    <link rel="shortcut icon" href="~/favicon.ico">
+</head>
+<body>
+    <header>
+        <div id="headerMain">
+            @* App Name *@
+            <h1 id="appHeader">
+                שיבוץ לשדות קליניים
+            </h1>
+            @* Right *@
+            <div id="sorokaHeaderImgContainer">
+                <img src="~/img/header/SorokaLogoWhite.svg" id="sorokaHeaderImg" />
+            </div>
+@*             <div class="nav-right-border">
+            </div>
+            <div class="nav-page-right">
+                <div id="navHomePage" class="nav-page-text"><i class="fas fa-house"></i></div>
+            </div> *@
+            <div class="nav-right-border">
+            </div>
+            <div class="nav-page-right">
+                <a asp-controller="Student" asp-action="Student">
+                    <div class="nav-page-text">סטודנטים</div>
+                </a>
+            </div>
+            <div class="nav-right-border">
+            </div>
+            <div class="nav-page-right">
+                <a asp-controller="StudentAssignment" asp-action="StudentAssignment">
+                    <div class="nav-page-text">שיבוץ סטודנטים</div>
+                </a>
+            </div>
+
+            @* Left *@
+            <div id="exitBtnContainer">
+                <i class="fa-solid fa-arrow-right-from-bracket fa-rotate-180"></i>
+            </div>
+            <div id="userDataContainer">
+                <div id="userImgContainer"><img src="@(userImg)" alt="" onerror="this.onerror=null;this.src='@(imgUrl)0000NoPic.jpg'" /></div>
+                <div id="userDataTextContainer">
+                    <div>@($"{firstName} {lastName}")</div>
+                    <div>@(sectorDesc)</div>
+                </div>
+            </div>
+            <div class="nav-left-border">
+            </div>
+            <div id="headerClock">
+                <div id="clockTime"></div>
+                <div id="clockDate"></div>
+            </div>
+            <div class="nav-left-border">
+            </div>
+            <div class="nav-page-left">
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-caret-down"></i> דוחות
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark text-end">
+                        <li><a class="dropdown-item" asp-controller="StudentReport" asp-action="StudentReport">דוח סטודנט</a></li>
+                        <li><a class="dropdown-item" asp-controller="StudentSummaryReport" asp-action="StudentSummaryReport">דוח סיכום סטודנטים</a></li>
+                        <li><a class="dropdown-item" asp-controller="DivisionalReport" asp-action="DivisionalReport">דוח חטיבתי</a></li>
+                        <li><a class="dropdown-item" asp-controller="AnnualOccupancyReport" asp-action="AnnualOccupancyReport">דוח תפוסה שנתי</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="nav-left-border">
+            </div>
+            <div class="nav-page-left">
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-caret-down"></i> ניהול
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark text-end">
+                        <li><a class="dropdown-item" asp-controller="Calendar" asp-action="Calendar">לוח שנה</a></li>
+                        <li><a class="dropdown-item" asp-controller="Unit" asp-action="Unit">מחלקות</a></li>
+                        <li><a class="dropdown-item" asp-controller="StudentInstitute" asp-action="StudentInstitute">מוסדות לימוד</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </header>
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+    @if (hostingEnv.IsDevelopment())
+    {
+        <script src="~/lib/jquery/jquery.js" type="text/javascript"></script>
+        <script src="~/lib/jquery-ajax-unobtrusive/jquery.unobtrusive-ajax.js" type="text/javascript"></script>
+        <script src="~/lib/popperjs/core/dist/umd/popper.js" type="text/javascript"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.js" type="text/javascript"></script>
+        <script src="~/lib/eonasdan/tempus-dominus/dist/js/tempus-dominus.js" type="text/javascript"></script>
+        <script src="~/lib/eonasdan/tempus-dominus/dist/js/jquery-provider.js" type="text/javascript"></script>
+        <script src="~/lib/sweetalert2/sweetalert2.js" type="text/javascript"></script>
+        <script src="~/lib/datatables.net/datatables.js" type="text/javascript"></script>
+        <script src="~/lib/datatables.net-bs5/datatables.bootstrap5.js" type="text/javascript"></script>
+        <script src="~/lib/choices.js/choices.js" type="text/javascript"></script>
+        <script src="~/js/bundle.js" type="text/javascript"></script>
+    }
+    else
+    {
+        <script src="~/js/bundle.js" type="text/javascript"></script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+    <footer></footer>
+    <div id="ModalContainer"></div>
+    <div id="LoginAjaxModalContainer"></div>
+    <div id="Loading" style="display:none">
+        <i class="fa fa-spinner fa-pulse" id="LoadingSpinner"></i>
+    </div>
+</body>
+</html>

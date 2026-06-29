@@ -1,0 +1,143 @@
+@model ClinicalFieldAssignment.Models.StudentAssignment.StudentAssignmentVM
+@{
+    var units = Model.Cells
+        .GroupBy(c => new { c.UnitID, c.UnitName })
+        .OrderBy(g => g.Key.UnitName)
+        .ToList();
+
+    var weeks = Model.Cells
+        .Select(c => new { c.WeekNo, c.StartDate, c.ScheduleID })
+        .Distinct()
+        .OrderBy(w => w.WeekNo)
+        .ToList();
+
+    var monthNames = new[] { "ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר" };
+
+    var weekMonthInfo = new List<(int MonthIndex, bool IsFirstOfMonth, bool HasDivider, string MonthName)>();
+    int currentMonthIndex = -1;
+    int lastMonth = -1;
+    for (int i = 0; i < weeks.Count; i++)
+    {
+        int calMonth = weeks[i].StartDate?.Month ?? 0;
+        bool isNewMonth = (calMonth != lastMonth);
+        if (isNewMonth)
+        {
+            currentMonthIndex++;
+            lastMonth = calMonth;
+        }
+        bool hasDivider = isNewMonth && currentMonthIndex > 0;
+        string name = (calMonth >= 1 && calMonth <= 12) ? monthNames[calMonth - 1] : "";
+        weekMonthInfo.Add((currentMonthIndex, isNewMonth, hasDivider, name));
+    }
+}
+
+@if (units.Count == 0)
+{
+    <div class="sa-no-data">
+        <i class="fas fa-calendar-xmark"></i>
+        אין נתונים להצגה
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table assignment-grid mb-0">
+            <thead>
+                <tr class="month-label-row">
+                    <th class="month-corner-label">חודש</th>
+                    @{
+                        int wi = 0;
+                        while (wi < weeks.Count)
+                        {
+                            var mLabel = weekMonthInfo[wi];
+                            var monthClass = mLabel.MonthIndex % 2 == 0 ? "month-a" : "month-b";
+                            var dividerClass = mLabel.HasDivider ? " month-divider" : "";
+                            int span = 1;
+                            while (wi + span < weeks.Count && !weekMonthInfo[wi + span].IsFirstOfMonth)
+                            {
+                                span++;
+                            }
+                            <th class="month-label-cell @monthClass@dividerClass" colspan="@span">
+                                <span class="month-label-text">@mLabel.MonthName</span>
+                            </th>
+                            wi += span;
+                        }
+                    }
+                </tr>
+                <tr>
+                    <th class="unit-header">מחלקה</th>
+                    @for (int i = 0; i < weeks.Count; i++)
+                    {
+                        var w = weeks[i];
+                        var info = weekMonthInfo[i];
+                        var monthClass = info.MonthIndex % 2 == 0 ? "month-a" : "month-b";
+                        var dividerClass = info.HasDivider ? " month-divider" : "";
+                        <th class="week-header @monthClass@dividerClass" data-schedule-id="@w.ScheduleID">
+                            שבוע @w.WeekNo
+                            <br />
+                            <small>@(w.StartDate?.ToString("d/M"))</small>
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var unit in units)
+                {
+                    <tr>
+                        <td class="unit-name-cell">@unit.Key.UnitName</td>
+                        @for (int i = 0; i < weeks.Count; i++)
+                        {
+                            var w = weeks[i];
+                            var mInfo = weekMonthInfo[i];
+                            var dividerClass = mInfo.HasDivider ? " month-divider" : "";
+                            var cell = unit.FirstOrDefault(c => c.WeekNo == w.WeekNo);
+                            if (cell != null)
+                            {
+                                var colorClass = cell.AllocatedCount == 0 ? "cell-empty-week"
+                                    : cell.AllocatedCount >= cell.MaxStudents ? "cell-full"
+                                    : "cell-partial";
+                                var isLocked = cell.IsLocked == true;
+                                var isWeekLocked = cell.IsWeekLocked == true;
+                                var baseCellClass = isLocked ? "assignment-cell cell-locked" : "assignment-cell " + colorClass;
+                                var cellClass = baseCellClass;
+                                cellClass = cellClass + dividerClass;
+                                var cellBg = isLocked || isWeekLocked ? ""
+                                    : cell.AllocatedCount == 0 ? "background-color:#E44D7B;color:#fff;"
+                                    : cell.AllocatedCount >= cell.MaxStudents ? "background-color:#22A76A;color:#fff;"
+                                    : "background-color:#E8913A;color:#fff;";
+
+                                <td class="@cellClass" style="@cellBg"
+                                    data-week-id="@cell.WeekID"
+                                    data-schedule-id="@cell.ScheduleID"
+                                    data-unit-name="@cell.UnitName"
+                                    data-week-no="@cell.WeekNo"
+                                    data-max-students="@cell.MaxStudents"
+                                    data-allocated-count="@cell.AllocatedCount"
+                                    data-is-locked="@isLocked.ToString().ToLower()"
+                                    data-is-week-locked="@isWeekLocked.ToString().ToLower()">
+                                    @if (isLocked)
+                                    {
+                                        <i class="fas fa-lock cell-lock-icon"></i>
+                                    }
+                                    else if (isWeekLocked)
+                                    {
+                                        <i class="fas fa-lock cell-week-lock-icon"></i>
+                                    }
+                                    else
+                                    {
+                                        <span class="cell-count">@cell.MaxStudents / @cell.AllocatedCount</span>
+                                    }
+                                </td>
+                            }
+                            else
+                            {
+                                <td class="assignment-cell cell-empty@(dividerClass)">-</td>
+                            }
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div id="studentScheduleData" style="display:none;">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.StudentSchedules, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }))</div>
+}

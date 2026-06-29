@@ -1,0 +1,144 @@
+@model ClinicalFieldAssignment.Models.StudentReport.StudentReportVM
+
+@if (Model.SelectedStudent != null)
+{
+    var s = Model.SelectedStudent;
+
+    @* Student Details Card *@
+    <div class="sr-student-card">
+        <div class="sr-student-card-header">
+            <i class="fas fa-user-graduate me-2"></i> פרטי סטודנט
+        </div>
+        <div class="sr-student-card-body">
+            <div class="row">
+                <div class="col-md-6 sr-detail-item">
+                    <span class="sr-detail-label">ת.ז</span>
+                    <span class="sr-detail-value">@s.IDCard</span>
+                </div>
+                <div class="col-md-6 sr-detail-item">
+                    <span class="sr-detail-label">שם</span>
+                    <span class="sr-detail-value">@s.FirstName @s.LastName</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 sr-detail-item">
+                    <span class="sr-detail-label">אימייל</span>
+                    <span class="sr-detail-value" dir="ltr" style="text-align:right">@s.Email</span>
+                </div>
+                <div class="col-md-6 sr-detail-item">
+                    <span class="sr-detail-label">טלפון</span>
+                    <span class="sr-detail-value">@s.Phone</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 sr-detail-item">
+                    <span class="sr-detail-label">מוסד לימוד</span>
+                    <span class="sr-detail-value">@s.StudentInstituteDesc</span>
+                </div>
+                <div class="col-md-6 sr-detail-item">
+                    <span class="sr-detail-label">שנת לימודים</span>
+                    <span class="sr-detail-value">@s.SchoolYear</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 sr-detail-item">
+                    <span class="sr-detail-label">מגדר</span>
+                    <span class="sr-detail-value">@(s.Gender == 1 ? "זכר" : s.Gender == 2 ? "נקבה" : "")</span>
+                </div>
+                <div class="col-md-6 sr-detail-item">
+                    <span class="sr-detail-label">מקום מגורים במקור</span>
+                    <span class="sr-detail-value">@s.OriginalCity</span>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(s.Remarks))
+            {
+                <div class="row">
+                    <div class="col-12 sr-detail-item sr-detail-full">
+                        <span class="sr-detail-label">הערות</span>
+                        <span class="sr-detail-value">@s.Remarks</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    @* Summary Statistics *@
+    @if (Model.Rows.Count > 0)
+    {
+        var totalWeeks = Model.Rows.Sum(r => r.WeekCount);
+        var deptCount = Model.Rows.Select(r => r.UnitName).Distinct().Count();
+        var minDate = Model.Rows.Where(r => r.StartDate.HasValue).Min(r => r.StartDate);
+        var maxDate = Model.Rows.Where(r => r.EndDate.HasValue).Max(r => r.EndDate);
+
+        <div class="sr-summary">
+            <div class="sr-summary-item">
+                <div class="sr-summary-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <span class="sr-summary-value">@totalWeeks</span>
+                <span class="sr-summary-label">סה"כ שבועות</span>
+            </div>
+            <div class="sr-summary-item">
+                <div class="sr-summary-icon">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <span class="sr-summary-value">@deptCount</span>
+                <span class="sr-summary-label">מחלקות</span>
+            </div>
+            <div class="sr-summary-item">
+                <div class="sr-summary-icon">
+                    <i class="fas fa-calendar"></i>
+                </div>
+                <span class="sr-summary-value" style="font-size: 1.1rem">@(minDate?.ToString("dd/MM/yyyy")) - @(maxDate?.ToString("dd/MM/yyyy"))</span>
+                <span class="sr-summary-label">טווח תאריכים</span>
+            </div>
+        </div>
+    }
+
+    @* Assignments Table *@
+    <div class="sr-assignments-section">
+        <div class="sr-assignments-header">
+            <i class="fas fa-calendar-week"></i> שבועות שיבוץ
+        </div>
+
+        @if (Model.Rows.Count > 0)
+        {
+            <table class="table table-bordered w-100 sr-assignments-table">
+                <thead>
+                    <tr>
+                        <th>תאריך התחלה</th>
+                        <th>תאריך סיום</th>
+                        <th>מחלקה</th>
+                        <th>מנחה הוראה</th>
+                        <th>מספר שבועות</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Rows)
+                    {
+                        <tr>
+                            <td>@(row.StartDate?.ToString("dd/MM/yyyy"))</td>
+                            <td>@(row.EndDate?.ToString("dd/MM/yyyy"))</td>
+                            <td>@row.UnitName</td>
+                            <td>@row.CoordinatorName</td>
+                            <td>@row.WeekCount</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4"><span class="sr-total-label">סה"כ שבועות</span></td>
+                        <td><span class="sr-total-value">@Model.Rows.Sum(r => r.WeekCount)</span></td>
+                    </tr>
+                </tfoot>
+            </table>
+        }
+        else
+        {
+            <div class="sr-no-data">
+                <span class="sr-no-data-icon"><i class="fas fa-calendar-xmark"></i></span>
+                <span class="sr-no-data-text">לא נמצאו שיבוצים לסטודנט זה</span>
+            </div>
+        }
+    </div>
+}

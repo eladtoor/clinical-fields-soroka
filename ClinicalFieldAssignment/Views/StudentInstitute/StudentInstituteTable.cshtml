@@ -1,0 +1,61 @@
+@model ClinicalFieldAssignment.Models.Student.StudentInstituteVM
+
+<table id="dtStudentInstitutes" class="table table-striped table-bordered w-100">
+    <thead>
+        <tr>
+            <th>מוסד לימוד</th>
+            <th>סטטוס</th>
+            <th>פעולות</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var i in Model.StudentInstitutes)
+        {
+            bool isDeleted = i.IsDeleted ?? false;
+
+            <tr data-institute-id="@i.StudentInstituteID" data-is-deleted="@(isDeleted ? "true" : "false")">
+                <td>
+                    <span class="cell-display">@i.StudentInstituteDesc</span>
+                    @if (!isDeleted)
+                    {
+                        <input type="text" class="form-control form-control-sm cell-edit"
+                               data-field="studentInstituteDesc" value="@i.StudentInstituteDesc" style="display:none" maxlength="100" />
+                    }
+                </td>
+                <td>
+                    @if (isDeleted)
+                    {
+                        <span class="badge bg-danger">מחוק</span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-active">פעיל</span>
+                    }
+                </td>
+                <td>
+                    @if (isDeleted)
+                    {
+                        <button class="btn btn-action btn-undelete cell-display" data-id="@i.StudentInstituteID" title="שחזור">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn btn-action btn-edit cell-display" data-id="@i.StudentInstituteID">
+                            <i class="fas fa-pen"></i>
+                        </button>
+                        <button class="btn btn-action btn-delete cell-display" data-id="@i.StudentInstituteID">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="btn btn-action btn-inline-save cell-edit" title="שמירה" style="display:none">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-action btn-inline-cancel cell-edit" title="ביטול" style="display:none">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

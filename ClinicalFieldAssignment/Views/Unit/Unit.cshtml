@@ -1,0 +1,110 @@
+@model ClinicalFieldAssignment.Models.Unit.UnitVM
+@{
+    ViewData["Title"] = "ניהול מחלקות";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+@* ===== Hidden Unobtrusive AJAX Forms ===== *@
+
+<form id="frmUpdate" asp-controller="Unit" asp-action="Update" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#unitTableContainer"
+      data-ajax-success="UnitUpdateSuccess"
+      data-ajax-failure="UnitUpdateFailure"
+      style="display:none;">
+    <input type="hidden" name="UnitID" id="frmUpdate_UnitID" />
+    <input type="hidden" name="DefaultStudentCount" id="frmUpdate_DefaultStudentCount" />
+</form>
+
+<form id="frmDelete" asp-controller="Unit" asp-action="Delete" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#unitTableContainer"
+      data-ajax-success="UnitDeleteSuccess"
+      data-ajax-failure="UnitDeleteFailure"
+      style="display:none;">
+    <input type="hidden" name="UnitID" id="frmDelete_UnitID" />
+</form>
+
+<form id="frmUndelete" asp-controller="Unit" asp-action="Undelete" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#unitTableContainer"
+      data-ajax-success="UnitUndeleteSuccess"
+      data-ajax-failure="UnitUndeleteFailure"
+      style="display:none;">
+    <input type="hidden" name="UnitID" id="frmUndelete_UnitID" />
+</form>
+
+<form id="frmUnitCoordInsert" asp-controller="Unit" asp-action="CoordinatorInsert" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-success="UnitCoordinatorInsertSuccess"
+      data-ajax-failure="UnitCoordinatorInsertFailure"
+      style="display:none;">
+    <input type="hidden" name="UnitID" id="frmUnitCoordInsert_UnitID" />
+    <input type="hidden" name="CoordinatorPERNR" id="frmUnitCoordInsert_CoordinatorPERNR" />
+    <input type="hidden" name="FromDate" id="frmUnitCoordInsert_FromDate" />
+    <input type="hidden" name="ToDate" id="frmUnitCoordInsert_ToDate" />
+</form>
+
+<form id="frmUnitCoordUpdate" asp-controller="Unit" asp-action="CoordinatorUpdate" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-success="UnitCoordinatorUpdateSuccess"
+      data-ajax-failure="UnitCoordinatorUpdateFailure"
+      style="display:none;">
+    <input type="hidden" name="UnitID" id="frmUnitCoordUpdate_UnitID" />
+    <input type="hidden" name="CoordinatorPERNR" id="frmUnitCoordUpdate_CoordinatorPERNR" />
+    <input type="hidden" name="OldCoordinatorPERNR" id="frmUnitCoordUpdate_OldCoordinatorPERNR" />
+    <input type="hidden" name="OldFromDate" id="frmUnitCoordUpdate_OldFromDate" />
+    <input type="hidden" name="FromDate" id="frmUnitCoordUpdate_FromDate" />
+    <input type="hidden" name="ToDate" id="frmUnitCoordUpdate_ToDate" />
+</form>
+
+<form id="frmUnitCoordDelete" asp-controller="Unit" asp-action="CoordinatorDelete" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-success="UnitCoordinatorDeleteSuccess"
+      data-ajax-failure="UnitCoordinatorDeleteFailure"
+      style="display:none;">
+    <input type="hidden" name="UnitID" id="frmUnitCoordDelete_UnitID" />
+    <input type="hidden" name="CoordinatorPERNR" id="frmUnitCoordDelete_CoordinatorPERNR" />
+    <input type="hidden" name="FromDate" id="frmUnitCoordDelete_FromDate" />
+</form>
+
+@* ===== Page Content ===== *@
+
+<div class="page-body-bordered un-page w-100 mt-4 p-4" dir="rtl">
+
+    @* Page Header *@
+    <div class="un-page-header">
+        <div class="un-page-icon">
+            <i class="fas fa-hospital"></i>
+        </div>
+        <div class="un-page-header-text">
+            <h4>ניהול מחלקות</h4>
+            <div class="un-page-header-sub">עריכה ומחיקה של מחלקות בית החולים</div>
+        </div>
+    </div>
+
+    @* Filter *@
+    <div class="d-flex justify-content-start mb-3 gap-2">
+        <select id="unitStatusFilter" class="form-select form-select-sm" style="width:auto">
+            <option value="active" selected>פעילים</option>
+            <option value="deleted">לא פעילים</option>
+        </select>
+        <select id="unitDivisionFilter" class="form-select form-select-sm" style="width:auto">
+            <option value="" selected>כל החטיבות</option>
+            @foreach (var d in Model.Divisions)
+            {
+                <option value="@d.DivisionID">@d.DivisionDesc</option>
+            }
+        </select>
+    </div>
+
+    @* Units DataTable *@
+    <div class="row">
+        <div class="col">
+            <div id="unitTableContainer">
+                @await Html.PartialAsync("UnitTable", Model)
+            </div>
+        </div>
+    </div>
+</div>

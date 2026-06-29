@@ -1,0 +1,68 @@
+﻿/*
+    Date: 10/04/2025 
+*/
+
+
+.td-date-time-picker input {
+    text-align: right;
+}
+
+.input-group.log-event {
+    direction: rtl;
+}
+
+    .input-group.log-event .input-group-text {
+        color: #39507B;
+        cursor: pointer;
+        z-index: 0;
+        background-color: #FAFBFF;
+        border-color: #F1F3F5;
+        transform: scaleX(-1);
+    }
+
+    .input-group.log-event input {
+        color: #39507B;
+        text-align: right;
+        border-top-right-radius: 0.3rem !important;
+        border-bottom-right-radius: 0.3rem !important;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+.tempus-dominus-widget {
+    direction: ltr;
+}
+
+    .tempus-dominus-widget .date-container-days {
+        direction: rtl;
+    }
+
+    .tempus-dominus-widget .calendar-header {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-around;
+    }
+
+        .tempus-dominus-widget .calendar-header .next, .tempus-dominus-widget .calendar-header .previous {
+            transform: rotate(180deg);
+        }
+
+            .tempus-dominus-widget .calendar-header .next i, .tempus-dominus-widget .calendar-header .previous i {
+                width: 4rem;
+                text-align: center;
+            }
+
+    .tempus-dominus-widget .date-container-months {
+        direction: rtl;
+    }
+
+    .tempus-dominus-widget.light .date-container-decades div:not(.no-highlight).active, .tempus-dominus-widget.light .date-container-years div:not(.no-highlight).active, .tempus-dominus-widget.light .date-container-months div:not(.no-highlight).active, .tempus-dominus-widget.light .date-container-days div:not(.no-highlight).active, .tempus-dominus-widget.light .date-container-days div.range-in:not(.no-highlight), .tempus-dominus-widget.light .date-container-days div.range-end:not(.no-highlight), .tempus-dominus-widget.light .date-container-days div.range-start:not(.no-highlight), .tempus-dominus-widget.light .time-container-clock div:not(.no-highlight).active, .tempus-dominus-widget.light .time-container-hour div:not(.no-highlight).active, .tempus-dominus-widget.light .time-container-minute div:not(.no-highlight).active, .tempus-dominus-widget.light .time-container-second div:not(.no-highlight).active {
+        background-color: #3D58FA;
+        color: white;
+        text-shadow: var(--td-text-shadow);
+    }
+
+    .tempus-dominus-widget :focus {
+        outline: 0;
+        box-shadow: 0 0 0 0.25rem #E9EBFF;
+    }

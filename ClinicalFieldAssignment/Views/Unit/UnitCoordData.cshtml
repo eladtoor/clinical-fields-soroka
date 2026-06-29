@@ -1,0 +1,17 @@
+@model List<ClinicalFieldAssignment.Models.Coordinator.Coordinator>
+@{
+    string unitId = ViewData["UnitID"]?.ToString() ?? "";
+}
+
+<div class="unit-coords" data-unit-id="@unitId">
+    @foreach (var c in Model)
+    {
+        <div class="coord-item"
+             data-pernr="@c.CoordinatorPERNR"
+             data-first-name="@c.CoordinatorFirstName"
+             data-last-name="@c.CoordinatorLastName"
+             data-from-date="@(c.FromDate?.ToString("dd/MM/yyyy"))"
+             data-to-date="@(c.ToDate?.ToString("dd/MM/yyyy"))">
+        </div>
+    }
+</div>

@@ -1,0 +1,19 @@
+@model ClinicalFieldAssignment.Models.Calendar.CalendarVM
+
+@{
+    var monthNames = new string[] { "ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר" };
+}
+
+<select id="ddlFromMonth" class="form-select" dir="rtl">
+    @foreach (var m in Model.Months)
+    {
+        if (m.MonthNo == Model.SelectedFromMonth)
+        {
+            <option value="@m.MonthNo" selected>@monthNames[m.MonthNo - 1]</option>
+        }
+        else
+        {
+            <option value="@m.MonthNo">@monthNames[m.MonthNo - 1]</option>
+        }
+    }
+</select>

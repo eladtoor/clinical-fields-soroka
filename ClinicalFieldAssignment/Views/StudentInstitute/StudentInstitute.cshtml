@@ -1,0 +1,101 @@
+@model ClinicalFieldAssignment.Models.Student.StudentInstituteVM
+@{
+    ViewData["Title"] = "ניהול מוסדות לימוד";
+}
+
+@* ===== Hidden Unobtrusive AJAX Forms ===== *@
+
+<form id="frmInsert" asp-controller="StudentInstitute" asp-action="Insert" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#studentInstituteTableContainer"
+      data-ajax-success="StudentInstituteInsertSuccess"
+      data-ajax-failure="StudentInstituteInsertFailure"
+      style="display:none;">
+    <input type="hidden" name="StudentInstituteDesc" id="frmInsert_StudentInstituteDesc" />
+</form>
+
+<form id="frmUpdate" asp-controller="StudentInstitute" asp-action="Update" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#studentInstituteTableContainer"
+      data-ajax-success="StudentInstituteUpdateSuccess"
+      data-ajax-failure="StudentInstituteUpdateFailure"
+      style="display:none;">
+    <input type="hidden" name="StudentInstituteID" id="frmUpdate_StudentInstituteID" />
+    <input type="hidden" name="StudentInstituteDesc" id="frmUpdate_StudentInstituteDesc" />
+</form>
+
+<form id="frmDelete" asp-controller="StudentInstitute" asp-action="Delete" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#studentInstituteTableContainer"
+      data-ajax-success="StudentInstituteDeleteSuccess"
+      data-ajax-failure="StudentInstituteDeleteFailure"
+      style="display:none;">
+    <input type="hidden" name="StudentInstituteID" id="frmDelete_StudentInstituteID" />
+</form>
+
+<form id="frmUndelete" asp-controller="StudentInstitute" asp-action="Undelete" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#studentInstituteTableContainer"
+      data-ajax-success="StudentInstituteUndeleteSuccess"
+      data-ajax-failure="StudentInstituteUndeleteFailure"
+      style="display:none;">
+    <input type="hidden" name="StudentInstituteID" id="frmUndelete_StudentInstituteID" />
+</form>
+
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+@* ===== Page Content ===== *@
+
+<div class="page-body-bordered si-page w-100 mt-4 p-4" dir="rtl">
+
+    @* Page Header *@
+    <div class="si-page-header">
+        <div class="si-page-icon">
+            <i class="fas fa-building-columns"></i>
+        </div>
+        <div class="si-page-header-text">
+            <h4>ניהול מוסדות לימוד</h4>
+            <div class="si-page-header-sub">הוספה, עריכה ומחיקה של מוסדות לימוד במערכת</div>
+        </div>
+    </div>
+
+    @* Add Bar + Status Filter *@
+    <div class="si-add-bar">
+        <button id="btnAddStudentInstitute" class="btn btn-rounded">
+            <i class="fas fa-plus me-1"></i> הוספת מוסד לימוד
+        </button>
+        <select id="studentInstituteStatusFilter" class="form-select form-select-sm si-status-filter">
+            <option value="active" selected>פעילים</option>
+            <option value="deleted">לא פעילים</option>
+        </select>
+    </div>
+
+    @* Add Form *@
+    <div id="studentInstituteFormContainer" class="si-form-panel" style="display:none;">
+        <div class="row mb-3">
+            <div class="col-6">
+                <label class="form-label">מוסד לימוד</label>
+                <input type="text" id="txtStudentInstituteDesc" class="form-control" maxlength="100" />
+            </div>
+        </div>
+        <div class="row btn-row">
+            <div class="col d-flex justify-content-center gap-3">
+                <button id="btnSaveStudentInstitute" class="btn btn-primary btn-panel">
+                    <i class="fas fa-save me-1"></i> שמירה
+                </button>
+                <button id="btnCancelStudentInstitute" class="btn btn-secondary btn-panel">
+                    ביטול
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @* Student Institutes DataTable *@
+    <div class="row">
+        <div class="col">
+            <div id="studentInstituteTableContainer">
+                @await Html.PartialAsync("StudentInstituteTable", Model)
+            </div>
+        </div>
+    </div>
+</div>

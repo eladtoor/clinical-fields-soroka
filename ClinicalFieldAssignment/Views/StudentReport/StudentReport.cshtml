@@ -1,0 +1,49 @@
+@model ClinicalFieldAssignment.Models.StudentReport.StudentReportVM
+@{
+    ViewData["Title"] = "דוח סטודנט";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+@* ===== Hidden Unobtrusive AJAX Forms ===== *@
+
+<form id="frmGetReport" asp-controller="StudentReport" asp-action="GetReport" method="post"
+      data-ajax="true" data-ajax-method="POST"
+      data-ajax-update="#reportContent"
+      data-ajax-success="StudentReportGetReportSuccess"
+      data-ajax-failure="StudentReportGetReportFailure"
+      style="display:none;">
+    <input type="hidden" name="StudentID" id="frmGetReport_StudentID" />
+</form>
+
+@* ===== Page Content ===== *@
+
+<div class="page-body-bordered-shadow sr-page w-100 mt-4" dir="rtl">
+
+    @* Page Header *@
+    <div class="sr-page-header">
+        <div class="sr-page-icon">
+            <i class="fas fa-file-lines"></i>
+        </div>
+        <div class="sr-page-header-text">
+            <h4>דוח סטודנט</h4>
+            <div class="sr-page-header-sub">בחירת סטודנט וצפייה בשבועות השיבוץ</div>
+        </div>
+    </div>
+
+    @* Student Autocomplete Selector *@
+    <div class="sr-selector">
+        <label class="form-label sr-selector-label">בחר סטודנט</label>
+        <select id="ddlStudent" class="form-select" dir="rtl">
+            <option value="">-- בחר סטודנט --</option>
+            @foreach (var s in Model.Students)
+            {
+                <option value="@s.StudentID">@s.FirstName @s.LastName - @s.IDCard</option>
+            }
+        </select>
+    </div>
+
+    @* Report Content Container (filled by AJAX) *@
+    <div id="reportContent"></div>
+
+</div>

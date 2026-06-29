@@ -1,0 +1,67 @@
+@model ClinicalFieldAssignment.Models.StudentSummaryReport.StudentSummaryReportVM
+
+@if (Model.Students.Count > 0)
+{
+    <div class="d-flex justify-content-start mb-3">
+        <button id="btnExportExcel" class="btn btn-success ssr-btn-export" data-year="@Model.SelectedYear" data-institute-id="@(Model.SelectedStudentInstituteID?.ToString() ?? "")">
+            <i class="fas fa-file-excel me-1"></i> יצוא לאקסל
+        </button>
+    </div>
+
+    <table class="table table-bordered w-100 ssr-table">
+        <thead>
+            <tr>
+                <th>שם סטודנט</th>
+                <th>פרטים אישיים</th>
+                <th>שנת לימוד</th>
+                <th>מחלקה</th>
+                <th>תאריכים</th>
+                <th>מספר שבועות</th>
+                <th>סה"כ שבועות</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model.Students)
+            {
+                var rowCount = student.Rows.Count;
+                for (int i = 0; i < rowCount; i++)
+                {
+                    var row = student.Rows[i];
+                    <tr class="@(i == 0 ? "ssr-student-first-row" : "")">
+                        @if (i == 0)
+                        {
+                            <td rowspan="@rowCount" class="ssr-merged-cell ssr-student-name">
+                                @student.FirstName @student.LastName
+                            </td>
+                            <td rowspan="@rowCount" class="ssr-merged-cell ssr-personal-details">
+                                <div>@student.IDCard</div>
+                                <div dir="ltr" style="text-align:right">@student.Email</div>
+                                <div>@student.Phone</div>
+                                <div>@student.StudentInstituteDesc</div>
+                            </td>
+                            <td rowspan="@rowCount" class="ssr-merged-cell ssr-school-year">
+                                @student.SchoolYear
+                            </td>
+                        }
+                        <td>@row.UnitName</td>
+                        <td class="ssr-dates">@($"{row.StartDate?.ToString("dd/MM")}-{row.EndDate?.ToString("dd/MM/yy")}")</td>
+                        <td class="text-center">@row.WeekCount</td>
+                        @if (i == 0)
+                        {
+                            <td rowspan="@rowCount" class="ssr-merged-cell ssr-total-weeks">
+                                @student.TotalWeeks
+                            </td>
+                        }
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="ssr-no-data">
+        <span class="ssr-no-data-icon"><i class="fas fa-users-slash"></i></span>
+        <span class="ssr-no-data-text">לא נמצאו שיבוצים לשנה זו</span>
+    </div>
+}

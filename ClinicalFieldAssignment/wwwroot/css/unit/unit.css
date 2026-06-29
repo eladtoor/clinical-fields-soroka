@@ -1,0 +1,818 @@
+/* ===================================================================
+   Unit Management — CRUD Page
+   Hospital department/unit records management
+   ===================================================================
+   Aesthetic: "Ward Board" — matching StudentAssignment & WeekLock
+   design language. Polished clinical dashboard with institutional
+   authority and warm professionalism.
+   Typography: Rubik (Hebrew-optimized geometric sans-serif)
+   =================================================================== */
+
+/* ===== Page Scope ===== */
+
+.un-page {
+    font-family: 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #2D3A5C;
+}
+
+/* ===== Page Header ===== */
+
+.un-page-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #EEF2FF;
+}
+
+.un-page-icon {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 0.85rem;
+    background: linear-gradient(135deg, #8469F9 0%, #8469F9 50%, #6975EE 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(132, 105, 249, 0.3);
+}
+
+.un-page-header-text h4 {
+    font-weight: 700;
+    font-size: 1.45rem;
+    margin: 0;
+    color: #1E293B;
+    letter-spacing: -0.01em;
+}
+
+.un-page-header-sub {
+    font-size: 0.8rem;
+    color: #64748B;
+    margin-top: 0.15rem;
+    font-weight: 400;
+}
+
+/* ===== Add Button Bar ===== */
+
+.un-add-bar {
+    display: flex;
+    justify-content: start;
+    margin-bottom: 1rem;
+}
+
+.un-add-bar .btn-rounded {
+    border-radius: 2rem;
+    font-weight: 500;
+    border: 1.5px solid #C7D2FE;
+    color: #6975EE;
+    background: white;
+    padding: 0.45rem 1.3rem;
+    font-size: 0.88rem;
+    font-family: 'Rubik', sans-serif;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 4px rgba(105, 117, 238, 0.06);
+}
+
+.un-add-bar .btn-rounded:hover {
+    background: #EEF2FF;
+    border-color: #8469F9;
+    color: #8469F9;
+    box-shadow: 0 3px 10px rgba(105, 117, 238, 0.12);
+    transform: translateY(-1px);
+}
+
+.un-add-bar .btn-rounded:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(105, 117, 238, 0.08);
+}
+
+/* ===== Form Panel ===== */
+
+.un-form-panel .row.mb-3 {
+    align-items: flex-end;
+}
+
+.un-form-panel {
+    background: linear-gradient(135deg, #F8FAFF 0%, #F1F5FF 100%);
+    border: 1px solid #E0E7FF;
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 3px rgba(105, 117, 238, 0.04);
+    transition: all 0.3s ease;
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.un-form-panel .form-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #6975EE;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.3rem;
+}
+
+.un-form-panel .form-control,
+.un-form-panel .form-select {
+    border-color: #C7D2FE;
+    border-radius: 0.5rem;
+    font-size: 0.88rem;
+    background-color: white;
+    color: #334155;
+    font-weight: 500;
+    font-family: 'Rubik', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.un-form-panel .form-control:focus,
+.un-form-panel .form-select:focus {
+    border-color: #8469F9;
+    box-shadow: 0 0 0 3px rgba(132, 105, 249, 0.12);
+}
+
+.un-form-panel .btn-primary {
+    background: linear-gradient(135deg, #8469F9, #6975EE);
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-family: 'Rubik', sans-serif;
+    padding: 0.48rem 1.6rem;
+    font-size: 0.9rem;
+    box-shadow: 0 3px 10px rgba(105, 117, 238, 0.28);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.01em;
+}
+
+.un-form-panel .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 16px rgba(105, 117, 238, 0.35);
+}
+
+.un-form-panel .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(105, 117, 238, 0.25);
+}
+
+.un-form-panel .btn-secondary {
+    background: white;
+    border: 1.5px solid #C7D2FE;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    font-family: 'Rubik', sans-serif;
+    color: #6975EE;
+    padding: 0.48rem 1.6rem;
+    font-size: 0.9rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.un-form-panel .btn-secondary:hover {
+    background: #EEF2FF;
+    border-color: #8469F9;
+    color: #8469F9;
+}
+
+/* ===== Table Enhancement ===== */
+
+.un-page #dtUnits {
+    border-collapse: collapse !important;
+    border-spacing: 0;
+}
+
+.un-page #dtUnits thead th {
+    background: #F8FAFF;
+    color: #6975EE;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.7rem 0.6rem;
+    white-space: nowrap;
+    font-family: 'Rubik', sans-serif;
+}
+
+.un-page #dtUnits tbody td {
+    font-size: 0.88rem;
+    color: #334155;
+    padding: 0.6rem;
+    vertical-align: middle;
+    font-family: 'Rubik', sans-serif;
+}
+
+.un-page #dtUnits tbody tr:hover {
+    background-color: #FAFBFF !important;
+}
+
+/* ===== Deleted Row Distinction ===== */
+
+.un-page #dtUnits tbody tr[data-is-deleted="true"] td {
+    background-color: #FDF5EF !important;
+    color: #7F839C;
+}
+
+.un-page #dtUnits tbody tr[data-is-deleted="true"]:hover {
+    background-color: #FFF8F2 !important;
+}
+
+.un-page #dtUnits tbody tr[data-is-deleted="true"] td:first-child {
+    box-shadow: inset 3px 0 0 #FFB47C;
+}
+
+/* ===== Inline Editing Row ===== */
+
+.un-page #dtUnits tbody tr.inline-editing {
+    background-color: #f0f1ff !important;
+    box-shadow: inset 3px 0 0 #8469F9;
+}
+
+/* ===== Action Buttons ===== */
+
+.un-page #dtUnits .btn-action {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.82rem;
+    margin: 0 0.1rem;
+    border-radius: 0.4rem;
+    border-width: 1.5px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.un-page #dtUnits .btn-action:hover {
+    transform: scale(1.05);
+}
+
+.un-page #dtUnits .btn-action:active {
+    transform: scale(0.98);
+}
+
+.un-page #dtUnits .btn-edit {
+    color: #6975EE;
+    border-color: #6975EE;
+    background-color: transparent;
+}
+
+.un-page #dtUnits .btn-edit:hover {
+    color: white;
+    background-color: #6975EE;
+    box-shadow: 0 2px 8px rgba(105, 117, 238, 0.3);
+}
+
+.un-page #dtUnits .btn-delete {
+    color: #dc3545;
+    border-color: #dc3545;
+    background-color: transparent;
+}
+
+.un-page #dtUnits .btn-delete:hover {
+    color: white;
+    background-color: #dc3545;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.un-page #dtUnits .btn-inline-save {
+    color: #28a745;
+    border-color: #28a745;
+    background-color: transparent;
+}
+
+.un-page #dtUnits .btn-inline-save:hover {
+    color: white;
+    background-color: #28a745;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.un-page #dtUnits .btn-inline-cancel {
+    color: #6c757d;
+    border-color: #6c757d;
+    background-color: transparent;
+}
+
+.un-page #dtUnits .btn-inline-cancel:hover {
+    color: white;
+    background-color: #6c757d;
+    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3);
+}
+
+.un-page #dtUnits .btn-undelete {
+    color: #FFB47C;
+    border-color: #FFB47C;
+    background-color: transparent;
+}
+
+.un-page #dtUnits .btn-undelete:hover {
+    color: white;
+    background-color: #FFB47C;
+    box-shadow: 0 2px 8px rgba(255, 180, 124, 0.3);
+}
+
+/* ===== Status Badges ===== */
+
+.un-page #dtUnits .badge.bg-danger {
+    background-color: #A10640 !important;
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.3em 0.7em;
+    border-radius: 1rem;
+    letter-spacing: 0.02em;
+    font-family: 'Rubik', sans-serif;
+}
+
+.un-page #dtUnits .badge-active {
+    background-color: #2AC28B;
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.3em 0.7em;
+    border-radius: 1rem;
+    letter-spacing: 0.02em;
+    font-family: 'Rubik', sans-serif;
+}
+
+/* ===== Coordinator Count Pill ===== */
+
+.un-page #dtUnits .coord-count {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1E293B;
+    font-family: 'Rubik', sans-serif;
+}
+
+/* ===== Inline Edit Inputs ===== */
+
+.un-page #dtUnits .inline-edit-input {
+    font-size: 0.85rem;
+    padding: 0.2rem 0.4rem;
+    min-width: 70px;
+    text-align: right;
+    border-color: #C7D2FE;
+    border-radius: 0.35rem;
+    font-family: 'Rubik', sans-serif;
+}
+
+.un-page #dtUnits .inline-edit-input:focus {
+    border-color: #8469F9;
+    box-shadow: 0 0 0 2px rgba(132, 105, 249, 0.12);
+}
+
+/* ===== Expand/Collapse Toggle ===== */
+
+.un-page #dtUnits td.dt-control {
+    cursor: pointer;
+    text-align: center;
+    width: 2rem;
+    max-width: 2rem;
+    color: #6975EE;
+    padding: 0.6rem 0.3rem;
+}
+
+.un-page #dtUnits td.dt-control::before {
+    display: none !important;
+}
+
+.un-page #dtUnits td.dt-control i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background-color: #E9EBFF;
+    color: #6975EE;
+    font-size: 0.6rem;
+    transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.un-page #dtUnits td.dt-control:hover i {
+    background-color: #6975EE;
+    color: #FFFFFF;
+}
+
+.un-page #dtUnits tr.shown td.dt-control i {
+    transform: rotate(180deg);
+}
+
+.un-page #dtUnits thead th:first-child {
+    width: 2rem;
+    max-width: 2rem;
+}
+
+/* ===== Child Row Container ===== */
+
+.un-coord-child {
+    padding: 0.75rem 1.2rem;
+    background: #F8FAFF;
+    border-right: 3px solid #8469F9;
+    font-family: 'Rubik', sans-serif;
+}
+
+.un-coord-child-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 0.6rem;
+}
+
+.un-coord-child-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #6975EE;
+    letter-spacing: 0.02em;
+}
+
+.un-coord-child-header .child-coord-add-btn {
+    border-radius: 1.5rem;
+    font-weight: 500;
+    border: 1.5px solid #C7D2FE;
+    color: #6975EE;
+    background: white;
+    padding: 0.4rem 1.3rem;
+    font-size: 0.88rem;
+    font-family: 'Rubik', sans-serif;
+    transition: all 0.2s ease;
+    align-self: flex-start;
+    margin-top: 0.4rem;
+}
+
+.un-coord-child-header .child-coord-add-btn:hover {
+    background: #EEF2FF;
+    border-color: #8469F9;
+    color: #8469F9;
+}
+
+.un-coord-empty {
+    font-size: 0.82rem;
+    color: #94A3B8;
+    text-align: center;
+    padding: 1.2rem 0;
+    font-style: italic;
+}
+
+.un-coord-empty .fa-user-slash {
+    font-size: 0.9rem;
+    opacity: 0.6;
+}
+
+/* ===== Coordinator Cards Grid ===== */
+
+.un-coord-cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+}
+
+/* ===== Individual Coordinator Card ===== */
+
+.un-coord-card {
+    background: white;
+    border: 1.5px solid #E0E7FF;
+    border-radius: 0.6rem;
+    padding: 0;
+    min-width: 260px;
+    flex: 1 1 280px;
+    max-width: 400px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    animation: coordCardAppear 0.25s ease-out both;
+    animation-delay: calc(var(--card-index, 0) * 0.04s);
+}
+
+.un-coord-card:hover {
+    border-color: #C7D2FE;
+    box-shadow: 0 4px 14px rgba(132, 105, 249, 0.12);
+    transform: translateY(-1px);
+}
+
+.un-coord-card.inline-editing {
+    border-color: #8469F9;
+    box-shadow: 0 4px 18px rgba(132, 105, 249, 0.18);
+}
+
+/* ===== Card Header (Coordinator Name) ===== */
+
+.un-coord-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid #EEF2FF;
+    background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+    border-radius: 0.6rem 0.6rem 0 0;
+}
+
+.un-coord-card-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1E293B;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+}
+
+/* ===== Date Range Rows ===== */
+
+.un-coord-card-ranges {
+    padding: 0.3rem 0.8rem 0.5rem;
+}
+
+.un-coord-range-row {
+    padding: 0.35rem 0;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.un-coord-range-row:last-child {
+    border-bottom: none;
+}
+
+.un-coord-range-display {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.un-coord-range-dates {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    color: #64748B;
+    flex: 1;
+}
+
+.un-coord-range-dates .fa-calendar-alt {
+    font-size: 0.65rem;
+    color: #94A3B8;
+}
+
+.un-coord-card-separator {
+    color: #94A3B8;
+}
+
+.un-coord-range-actions {
+    display: flex;
+    gap: 0.25rem;
+    flex-shrink: 0;
+}
+
+.un-coord-range-actions .btn-action {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.7rem;
+    border-radius: 0.35rem;
+    border-width: 1.5px;
+    transition: all 0.2s ease;
+}
+
+.un-coord-range-actions .child-coord-edit {
+    color: #6975EE;
+    border-color: #6975EE;
+    background-color: transparent;
+}
+
+.un-coord-range-actions .child-coord-edit:hover {
+    color: white;
+    background-color: #6975EE;
+    box-shadow: 0 2px 8px rgba(105, 117, 238, 0.3);
+}
+
+.un-coord-range-actions .child-coord-delete {
+    color: #dc3545;
+    border-color: #dc3545;
+    background-color: transparent;
+}
+
+.un-coord-range-actions .child-coord-delete:hover {
+    color: white;
+    background-color: #dc3545;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* ===== Range Row Inline Editing ===== */
+
+.un-coord-range-row.inline-editing {
+    background: #F8FAFF;
+    border-radius: 0.4rem;
+    padding: 0.5rem;
+    border-bottom-color: transparent;
+}
+
+.un-coord-range-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.3rem;
+}
+
+.un-coord-card-edit-fields {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.un-coord-card-field {
+    min-width: 120px;
+}
+
+.un-coord-card-field .form-control {
+    border-color: #C7D2FE;
+    border-radius: 0.4rem;
+    font-size: 0.82rem;
+    font-family: 'Rubik', sans-serif;
+}
+
+.un-coord-card-field .form-control:focus {
+    border-color: #8469F9;
+    box-shadow: 0 0 0 2px rgba(132, 105, 249, 0.1);
+}
+
+.un-coord-card-edit-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.3rem;
+}
+
+.un-coord-card-edit-actions .child-coord-save {
+    min-width: 4.5rem;
+    font-size: 0.82rem;
+    font-family: 'Rubik', sans-serif;
+}
+
+.un-coord-card-edit-actions .child-coord-cancel {
+    min-width: 4.5rem;
+    font-size: 0.82rem;
+    font-family: 'Rubik', sans-serif;
+}
+
+/* ===== Card Entrance Animation ===== */
+
+@keyframes coordCardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===== Responsive: Stack cards on narrow screens ===== */
+
+@media (max-width: 576px) {
+    .un-coord-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
+/* ===== Coordinator Add Form ===== */
+
+.un-coord-add-form {
+    background: linear-gradient(135deg, #F1F5FF 0%, #EBF0FF 100%);
+    border: 1px solid #D9E2FF;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.6rem;
+    display: inline-block;
+}
+
+.un-coord-add-form-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.un-coord-add-field {
+    flex: 0 0 auto;
+    width: 160px;
+}
+
+.un-coord-add-field:first-child {
+    width: 160px;
+}
+
+.un-coord-add-field .form-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #6975EE;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+    font-family: 'Rubik', sans-serif;
+}
+
+.un-coord-add-field .form-control,
+.un-coord-add-field .form-select {
+    border-color: #C7D2FE;
+    border-radius: 0.4rem;
+    font-size: 0.82rem;
+    font-family: 'Rubik', sans-serif;
+}
+
+.un-coord-add-field .form-control:focus,
+.un-coord-add-field .form-select:focus {
+    border-color: #8469F9;
+    box-shadow: 0 0 0 2px rgba(132, 105, 249, 0.1);
+}
+
+.un-coord-add-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.3rem;
+}
+
+.un-coord-add-actions .child-coord-add-save {
+    min-width: 4.5rem;
+    font-size: 0.82rem;
+    font-family: 'Rubik', sans-serif;
+}
+
+.un-coord-add-actions .child-coord-add-cancel {
+    min-width: 4.5rem;
+    font-size: 0.82rem;
+    font-family: 'Rubik', sans-serif;
+}
+
+/* Choices.js overrides inside coordinator add form */
+
+.un-coord-add-field .choices {
+    margin-bottom: 0;
+}
+
+.un-coord-add-field .choices__inner {
+    min-height: auto;
+    height: calc(1.5em + 0.5rem + calc(var(--bs-border-width, 1px) * 2));
+    padding: 0.25rem 0.5rem;
+    border-color: #C7D2FE;
+    border-radius: 0.4rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    font-family: 'Rubik', sans-serif;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.un-coord-add-field .choices__item--selectable {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.un-coord-add-field .choices__inner:focus-within {
+    border-color: #8469F9;
+    box-shadow: 0 0 0 2px rgba(132, 105, 249, 0.1);
+}
+
+.un-coord-add-field .choices__list--dropdown,
+.un-coord-add-field .choices__list[aria-expanded] {
+    font-size: 0.82rem;
+    font-family: 'Rubik', sans-serif;
+    direction: rtl;
+    width: max-content;
+    min-width: 100%;
+}
+
+.un-coord-add-field .choices__input {
+    font-size: 0.82rem;
+    font-family: 'Rubik', sans-serif;
+    background-color: #fff;
+}
+
+
+/* ===== Entrance Animations ===== */
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.un-page .un-page-header {
+    animation: fadeSlideUp 0.35s ease-out both;
+}
+
+.un-page .un-add-bar {
+    animation: fadeSlideUp 0.35s ease-out 0.05s both;
+}
+
+.un-page .un-form-panel {
+    animation: fadeSlideUp 0.35s ease-out 0.1s both;
+}
+
+.un-page #unitTableContainer {
+    animation: fadeSlideUp 0.35s ease-out 0.15s both;
+}

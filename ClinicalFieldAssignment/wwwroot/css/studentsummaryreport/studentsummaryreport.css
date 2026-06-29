@@ -1,0 +1,111 @@
+/* ===== StudentSummaryReport Page ===== */
+
+.ssr-page {
+    padding: 20px 30px;
+}
+
+/* Filter */
+.ssr-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ssr-filter-label {
+    margin-bottom: 0;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ssr-year-select {
+    width: 120px;
+}
+
+.ssr-institute-select {
+    width: 180px;
+}
+
+/* Export button */
+.ssr-btn-export {
+    font-weight: 500;
+}
+
+/* Table */
+.ssr-table {
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.ssr-table thead th {
+    background-color: #f06292;
+    color: #fff;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: 600;
+    padding: 10px 8px;
+}
+
+.ssr-table tbody td {
+    padding: 6px 10px;
+    vertical-align: middle;
+}
+
+/* Merged cells */
+.ssr-merged-cell {
+    vertical-align: middle;
+    background-color: #fff9f0;
+}
+
+.ssr-student-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.ssr-personal-details div {
+    padding: 1px 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.ssr-school-year {
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.ssr-total-weeks {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #d32f2f;
+}
+
+.ssr-dates {
+    direction: ltr;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Student row separator */
+.ssr-student-first-row td {
+    border-top: 2.5px solid #e91e63 !important;
+}
+
+/* No data */
+.ssr-no-data {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.ssr-no-data-icon {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.ssr-no-data-text {
+    font-size: 1.1rem;
+}

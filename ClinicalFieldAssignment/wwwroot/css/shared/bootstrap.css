@@ -1,0 +1,202 @@
+﻿
+.form-control {
+    border-color: #DEE1EF;
+}
+
+    .form-control:hover {
+        border-color: #F1F3F5 !important;
+    }
+
+    .form-control:focus {
+        border-color: #3D58FA !important;
+        background-color: #fafbff;
+    }
+
+.btn-primary:focus {
+    border-color: #02284F;
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px #14a0b7;
+}
+
+.btn.btn-primary {
+    color: white;
+    background-color: #6975EE;
+    border-color: #6975EE;
+    padding-bottom: 0.4rem;
+    padding-top: 0.3rem;
+    box-shadow: 0px 10px 12px 0px #6975EE33;
+}
+
+    .btn.btn-primary:hover {
+        background-color: #7A85FC;
+        border-color: #7A85FC;
+        box-shadow: 0px 10px 12px 0px #7A85FC33;
+    }
+
+    .btn.btn-primary:active, .btn.btn-primary:focus {
+        background-color: #626AC3;
+        border-color: #626AC3;
+        box-shadow: 0px 10px 12px 0px #626AC333;
+    }
+
+    .btn.btn-primary:disabled {
+        background-color: #A8ACC5;
+        border-color: #A8ACC5;
+        box-shadow: none;
+    }
+
+
+.btn.btn-rounded {
+    color: white;
+    background-color: #6975EE;
+    border-color: #6975EE;
+    padding-bottom: 0.4rem;
+    padding-top: 0.3rem;
+    box-shadow: 0px 10px 12px 0px #6975EE33;
+    border-radius: 1.2rem;
+}
+
+    .btn.btn-rounded:hover {
+        color: white;
+        background-color: #7A85FC;
+        border-color: #7A85FC;
+        box-shadow: 0px 10px 12px 0px #7A85FC33;
+    }
+
+    .btn.btn-rounded:active, .btn.btn-rounded:focus {
+        background-color: #626AC3;
+        border-color: #626AC3;
+        box-shadow: 0px 10px 12px 0px #626AC333;
+    }
+
+    .btn.btn-rounded:disabled {
+        background-color: #A8ACC5;
+        border-color: #A8ACC5;
+        box-shadow: none;
+    }
+
+.btn.btn-secondary {
+    border-color: #3D58FA;
+    background-color: white;
+    color: #3D58FA;
+    padding-bottom: 0.4rem;
+    padding-top: 0.3rem;
+}
+
+    .btn.btn-secondary:hover {
+        color: #7A85FC;
+        background-color: #7A85FC33;
+        border-color: #7A85FC;
+    }
+
+    .btn.btn-secondary:active, .btn.btn-secondary:focus {
+        background-color: #626AC333;
+        border-color: #626AC3;
+        color: #626AC3;
+    }
+
+    .btn.btn-secondary:disabled {
+        background-color: white;
+        border-color: #A8ACC5;
+        color: #A8ACC5;
+    }
+
+
+.btn.btn-link {
+    border-color: transparent;
+    background-color: transparent;
+    color: #3D58FA;
+    padding-bottom: 0.4rem;
+    padding-top: 0.3rem;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+    .btn.btn-link:hover {
+        color: #7A85FC;
+        background-color: #7A85FC33;
+        border-color: transparent;
+    }
+
+    .btn.btn-link:active, .btn.btn-link:focus {
+        background-color: #626AC333;
+        border-color: transparent;
+        color: #626AC3;
+    }
+
+    .btn.btn-link:disabled {
+        background-color: transparent;
+        border-color: transparent;
+        color: #A8ACC5;
+    }
+
+#headerMain .btn.btn-secondary {
+    color: white;
+}
+
+    #headerMain .btn.btn-secondary:hover {
+        color: #bec5ef;
+        border-color: transparent !important;
+        background-color: transparent !important;
+    }
+
+    #headerMain .btn.btn-secondary:focus {
+        color: #bec5ef;
+        border-color: transparent !important;
+        background-color: transparent !important;
+    }
+
+.form-select {
+    background-color: #fafbff;
+    border-color: #fafbff;
+}
+
+    .form-select:dir(rtl) {
+        background-position: left 0.75rem center;
+        text-align: right;
+        padding: 0.375rem 0.75rem 0.375rem 2.25rem
+    }
+
+/*CheckBox*/
+
+.form-check .form-check-input:dir(rtl) {
+    float: right;
+    margin-right: -1.5em;
+}
+
+.form-check-input:checked {
+    background-color: #605DEC;
+    border-color: #605DEC;
+}
+
+.form-check-input:focus {
+    border-color: #F845FC;
+}
+
+.form-check:dir(rtl){
+    padding-right: 1.5em;
+    padding-left: 0;
+}
+
+/*Form Control*/
+
+.form-control:focus {
+    border-color: #3D58FA;
+    box-shadow: inset 0 1px 1px #3D58FA, 0 0 0.25rem #3D58FA;
+}
+
+    .form-control:focus:hover {
+        border-color: #3D58FA;
+        box-shadow: inset 0 1px 1px #3D58FA, 0 0 0.25rem #3D58FA;
+    }
+
+/*Form Select*/
+
+.form-select:focus {
+    border-color: #3D58FA;
+    box-shadow: inset 0 1px 1px #3D58FA, 0 0 0.25rem #3D58FA;
+}
+
+    .form-select:focus:hover {
+        border-color: #3D58FA;
+        box-shadow: inset 0 1px 1px #3D58FA, 0 0 0.25rem #3D58FA;
+    }

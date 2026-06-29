@@ -1,0 +1,252 @@
+/* ===== AnnualOccupancyReport Page ===== */
+
+.aor-page {
+    padding: 20px 30px;
+}
+
+/* Filter */
+.aor-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.aor-filter-label {
+    margin-bottom: 0;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.aor-division-select {
+    width: 180px;
+}
+
+.aor-year-select {
+    width: 120px;
+}
+
+.aor-institute-select {
+    width: 180px;
+}
+
+/* Report header */
+.aor-report-header {
+    text-align: center;
+}
+
+.aor-report-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+/* Export button */
+.aor-btn-export {
+    font-weight: 500;
+}
+
+/* Table */
+.aor-table {
+    border-collapse: collapse;
+    font-size: 0.72rem;
+}
+
+.aor-table th,
+.aor-table td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 2px 4px;
+    border: 1px solid #C5CAE9 !important;
+}
+
+/* Stronger separator between unit rows */
+.aor-table tbody td {
+    border-bottom-width: 2px !important;
+    border-bottom-color: #9FA8DA !important;
+}
+
+/* Month boundary divider (start of each new month, RTL) */
+.aor-table .aor-month-start {
+    border-right: 3px solid #5C6BC0 !important;
+}
+
+/* Month header cells */
+.aor-month-cell {
+    font-weight: 700;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.aor-month-cell.month-a {
+    background-color: #E2DDFF;
+}
+
+.aor-month-cell.month-b {
+    background-color: #D5E4FA;
+}
+
+/* Week header cells */
+.aor-week-header {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.aor-week-header small {
+    font-weight: 400;
+    opacity: 0.75;
+    direction: ltr;
+    display: inline-block;
+}
+
+.aor-week-header.month-a {
+    background-color: #F0EDFF;
+}
+
+.aor-week-header.month-b {
+    background-color: #EDF4FF;
+}
+
+/* Unit column (sticky right in RTL) */
+.aor-table .aor-unit-header,
+.aor-table .aor-unit-cell {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background-color: #E8EAF6;
+    font-weight: 700;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    min-width: 90px;
+    border-left: 2px solid #5C6BC0 !important;
+}
+
+.aor-unit-header {
+    z-index: 3;
+}
+
+/* Coordinator column */
+.aor-coord-header,
+.aor-coord-cell {
+    background-color: #F4F5FB;
+    white-space: nowrap;
+    min-width: 90px;
+    font-size: 0.75rem;
+}
+
+.aor-coord-header {
+    font-weight: 700;
+}
+
+.aor-coord-item {
+    padding: 2px 0;
+}
+
+.aor-coord-item + .aor-coord-item {
+    border-top: 1px dashed #CBD5E1;
+}
+
+.aor-coord-name {
+    font-weight: 600;
+}
+
+.aor-coord-dates {
+    font-size: 0.68rem;
+    color: #64748B;
+    direction: ltr;
+}
+
+/* Header base colors */
+.aor-month-row .aor-unit-header,
+.aor-month-row .aor-coord-header,
+.aor-summary-header {
+    background-color: #5C6BC0;
+    color: #fff;
+    font-size: 0.8rem;
+}
+
+.aor-summary-header {
+    min-width: 60px;
+    white-space: nowrap;
+}
+
+/* Week data cells */
+.aor-cell {
+    min-width: 34px;
+}
+
+.aor-cell.month-a {
+    background-color: #F1EDFF;
+}
+
+.aor-cell.month-b {
+    background-color: #E9F2FE;
+}
+
+/* Stacked numbers: assigned (top) over capacity (bottom) */
+.aor-assigned {
+    font-weight: 600;
+    border-bottom: 1px solid #CBD5E1;
+}
+
+.aor-capacity {
+    color: #64748B;
+}
+
+/* Locked cell */
+.aor-cell-locked {
+    background-color: #E2E8F0 !important;
+    color: #94A3B8 !important;
+    opacity: 0.55;
+}
+
+.aor-cell-locked i {
+    font-size: 0.7rem;
+    color: #94A3B8;
+}
+
+/* Summary columns */
+.aor-weeks-count {
+    font-weight: 700;
+    font-size: 0.8rem;
+    background-color: #EEF1FB;
+}
+
+.aor-avg-cell {
+    background-color: #EEF1FB;
+    min-width: 44px;
+}
+
+.aor-occupancy-cell {
+    background-color: #EEF1FB;
+    min-width: 70px;
+    white-space: nowrap;
+}
+
+/* Division summary row */
+.aor-summary-row td {
+    background-color: #D9DEF3 !important;
+    font-weight: 700;
+    border-top: 3px solid #5C6BC0 !important;
+}
+
+.aor-summary-row .aor-assigned {
+    border-bottom-color: #9FA8DA;
+}
+
+/* No data state */
+.aor-no-data {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.aor-no-data-icon {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.aor-no-data-text {
+    font-size: 1.1rem;
+}

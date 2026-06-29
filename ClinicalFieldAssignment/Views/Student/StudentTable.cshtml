@@ -1,0 +1,113 @@
+@model ClinicalFieldAssignment.Models.Student.StudentVM
+
+<table id="dtStudents" class="table table-striped table-bordered w-100">
+    <thead>
+        <tr>
+            <th>ת.ז</th>
+            <th>שם פרטי</th>
+            <th>שם משפחה</th>
+            <th>אימייל</th>
+            <th>טלפון</th>
+            <th>מוסד לימוד</th>
+            <th>שנת לימודים</th>
+            <th>מגדר</th>
+            <th>מקום מגורים במקור</th>
+            <th>הערות</th>
+            <th>פעולות</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model.Students)
+        {
+            <tr data-student-id="@s.StudentID" data-institute-id="@s.StudentInstituteID" data-gender="@s.Gender">
+                <td>
+                    <span class="cell-display">@s.IDCard</span>
+                    <input type="text" class="form-control form-control-sm cell-edit"
+                           data-field="idCard" value="@s.IDCard" style="display:none" maxlength="20" />
+                </td>
+                <td>
+                    <span class="cell-display">@s.FirstName</span>
+                    <input type="text" class="form-control form-control-sm cell-edit"
+                           data-field="firstName" value="@s.FirstName" style="display:none" maxlength="50" />
+                </td>
+                <td>
+                    <span class="cell-display">@s.LastName</span>
+                    <input type="text" class="form-control form-control-sm cell-edit"
+                           data-field="lastName" value="@s.LastName" style="display:none" maxlength="50" />
+                </td>
+                <td>
+                    <span class="cell-display">@s.Email</span>
+                    <input type="email" class="form-control form-control-sm cell-edit"
+                           data-field="email" value="@s.Email" style="display:none" dir="ltr" maxlength="50" />
+                </td>
+                <td>
+                    <span class="cell-display">@s.Phone</span>
+                    <input type="text" class="form-control form-control-sm cell-edit"
+                           data-field="phone" value="@s.Phone" style="display:none" dir="ltr" maxlength="20" />
+                </td>
+                <td>
+                    <span class="cell-display">@s.StudentInstituteDesc</span>
+                    <select class="form-select form-select-sm cell-edit"
+                            data-field="studentInstituteID" dir="rtl" style="display:none">
+                        <option value="">-- בחר --</option>
+                        @foreach (var o in Model.StudentInstitutes)
+                        {
+                            <option value="@o.StudentInstituteID" selected="@(s.StudentInstituteID == o.StudentInstituteID ? "selected" : null)">
+                                @o.StudentInstituteDesc
+                            </option>
+                        }
+                    </select>
+                </td>
+                <td>
+                    <span class="cell-display">@s.SchoolYear</span>
+                    <select class="form-control form-control-sm cell-edit"
+                            data-field="schoolYear" style="display:none">
+                        <option value="">בחר...</option>
+                        @for (int y = 3; y <= 8; y++)
+                        {
+                            <option value="@y" selected="@(s.SchoolYear == y ? "selected" : null)">@y</option>
+                        }
+                    </select>
+                </td>
+                <td>
+                    <span class="cell-display">@(s.Gender == 1 ? "זכר" : s.Gender == 2 ? "נקבה" : "")</span>
+                    <select class="form-select form-select-sm cell-edit"
+                            data-field="gender" style="display:none">
+                        <option value="">-- בחר --</option>
+                        <option value="1" selected="@(s.Gender == 1 ? "selected" : null)">זכר</option>
+                        <option value="2" selected="@(s.Gender == 2 ? "selected" : null)">נקבה</option>
+                    </select>
+                </td>
+                <td>
+                    <span class="cell-display">@s.OriginalCity</span>
+                    <input type="text" class="form-control form-control-sm cell-edit"
+                           data-field="originalCity" value="@s.OriginalCity" style="display:none" maxlength="100" />
+                </td>
+                <td class="remarks-cell" data-bs-toggle="tooltip" data-bs-placement="top" title="@s.Remarks">
+                    <span class="cell-display">@s.Remarks</span>
+                    <textarea class="form-control form-control-sm cell-edit"
+                              data-field="remarks" style="display:none"
+                              maxlength="1000" rows="2">@s.Remarks</textarea>
+                    <button type="button" class="btn btn-sm btn-remark-expand cell-edit"
+                            style="display:none" title="הרחב הערות">
+                        <i class="fas fa-expand-alt"></i>
+                    </button>
+                </td>
+                <td>
+                    <button class="btn btn-action btn-edit cell-display" data-id="@s.StudentID">
+                        <i class="fas fa-pen"></i>
+                    </button>
+                    <button class="btn btn-action btn-delete cell-display" data-id="@s.StudentID">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="btn btn-action btn-inline-save cell-edit" title="שמירה" style="display:none">
+                        <i class="fas fa-check"></i>
+                    </button>
+                    <button class="btn btn-action btn-inline-cancel cell-edit" title="ביטול" style="display:none">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

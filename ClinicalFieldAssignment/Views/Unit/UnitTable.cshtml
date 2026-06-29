@@ -1,0 +1,120 @@
+@model ClinicalFieldAssignment.Models.Unit.UnitVM
+
+<table id="dtUnits" class="table table-striped table-bordered w-100">
+    <thead>
+        <tr>
+            <th></th>
+            <th>קוד מחלקה</th>
+            <th>שם מחלקה</th>
+            <th>מכסה</th>
+            <th>מספר מנחים</th>
+            <th>סטטוס</th>
+            <th>פעולות</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model.Units)
+        {
+            bool isActive = u.ExistsInSector && !(u.IsDeleted ?? false);
+            bool isDeleted = u.ExistsInSector && (u.IsDeleted ?? false);
+
+            <tr data-unit-id="@u.UnitID" data-is-deleted="@(isDeleted ? "true" : "false")" data-division-id="@u.DivisionID">
+                <td class="dt-control">
+                    @if (isActive)
+                    {
+                        <i class="fas fa-chevron-down"></i>
+                    }
+                </td>
+                <td>
+                    <span class="cell-display">@u.UnitID</span>
+                </td>
+                <td>
+                    <span class="cell-display">@u.UnitName</span>
+                </td>
+                <td>
+                    <span class="cell-display">@(u.ExistsInSector ? u.DefaultStudentCount?.ToString() : "")</span>
+                    @if (!isDeleted)
+                    {
+                        <input type="number" class="form-control form-control-sm cell-edit"
+                               data-field="defaultStudentCount" value="@(u.ExistsInSector ? u.DefaultStudentCount?.ToString() : "")"
+                               style="display:none" min="0" max="255" />
+                    }
+                </td>
+                <td>
+                    @if (u.ExistsInSector)
+                    {
+                        var activeCoordCount = Model.Coordinators
+                            .Where(c => c.UnitID == u.UnitID && (c.ToDate == null || c.ToDate >= DateTime.Today))
+                            .Select(c => c.CoordinatorPERNR)
+                            .Distinct()
+                            .Count();
+                        <span class="coord-count" style="@(activeCoordCount == 0 ? "display:none" : "")">@activeCoordCount</span>
+                    }
+                </td>
+                <td>
+                    @if (isDeleted)
+                    {
+                        <span class="badge bg-danger">מחוק</span>
+                    }
+                    else if (isActive)
+                    {
+                        <span class="badge badge-active">פעיל</span>
+                    }
+                </td>
+                <td>
+                    @if (isDeleted)
+                    {
+                        <button class="btn btn-action btn-undelete cell-display" data-id="@u.UnitID" title="שחזור">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn btn-action btn-edit cell-display" data-id="@u.UnitID">
+                            <i class="fas fa-pen"></i>
+                        </button>
+                        if (isActive)
+                        {
+                            <button class="btn btn-action btn-delete cell-display" data-id="@u.UnitID">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        }
+                        <button class="btn btn-action btn-inline-save cell-edit" title="שמירה" style="display:none">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-action btn-inline-cancel cell-edit" title="ביטול" style="display:none">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@* ===== Hidden Coordinator & Employee Data ===== *@
+<div id="unitCoordinatorData" style="display:none">
+    @foreach (var u in Model.Units)
+    {
+        var unitCoords = Model.Coordinators.Where(c => c.UnitID == u.UnitID && (c.ToDate == null || c.ToDate >= DateTime.Today)).ToList();
+        <div class="unit-coords" data-unit-id="@u.UnitID">
+            @foreach (var c in unitCoords)
+            {
+                <div class="coord-item"
+                     data-pernr="@c.CoordinatorPERNR"
+                     data-first-name="@c.CoordinatorFirstName"
+                     data-last-name="@c.CoordinatorLastName"
+                     data-from-date="@(c.FromDate?.ToString("dd/MM/yyyy"))"
+                     data-to-date="@(c.ToDate?.ToString("dd/MM/yyyy"))">
+                </div>
+            }
+        </div>
+    }
+    <select id="unitEmployeeTemplate">
+        <option value="">-- בחר --</option>
+        @foreach (var e in Model.Employees)
+        {
+            <option value="@e.PERNR">@e.PERNR - @e.FirstName @e.LastName</option>
+        }
+    </select>
+</div>
